@@ -12,7 +12,7 @@ body.tab-q0 header h1{font-size:22px;margin:0}
 body.tab-q0 header .subtitle{display:none}
 body.tab-q0 nav{flex:0 0 auto}
 body.tab-q0 main.wrap{flex:1;min-height:0;display:flex;flex-direction:column;max-width:none;width:100%;padding:8px 16px 0;padding-top:8px!important;padding-bottom:0!important}
-body.tab-q0 .filters,body.tab-q0 .foot,body.tab-q0 .footer-nav{display:none}
+body.tab-q0 .filters,body.tab-q0 .foot,body.tab-q0 .footer-nav,body.tab-q0 .tor-disclaimer{display:none}
 body.tab-q0 #screen{flex:1;min-height:0;display:flex;flex-direction:column}
 .q0{flex:1;min-height:0;display:flex;flex-direction:column}
 .q0-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:4px;flex:0 0 auto}
@@ -54,14 +54,7 @@ svg.q0map.dragging{cursor:grabbing}
 /* Q0 poverty choropleth (LIM-AT) and zoom-dependent approx marks. */
 .q0-stage.poverty-on path.q0-pov-c{fill:var(--pc);fill-opacity:.64}
 .q0-stage.poverty-on.basemap-off path.q0-pov-c{fill-opacity:.88}
-.q0-stage.poverty-on path.q0-pov-0{fill:#eff3ff;fill-opacity:.62}
-.q0-stage.poverty-on path.q0-pov-1{fill:#c6dbef;fill-opacity:.62}
-.q0-stage.poverty-on path.q0-pov-2{fill:#9ecae1;fill-opacity:.62}
-.q0-stage.poverty-on path.q0-pov-3{fill:#6baed6;fill-opacity:.65}
-.q0-stage.poverty-on path.q0-pov-4{fill:#4292c6;fill-opacity:.68}
 .q0-stage.poverty-on path.q0-pov-na{fill:#d0d0d0;fill-opacity:.5}
-.q0-stage.poverty-on.basemap-off path.q0-pov-0,.q0-stage.poverty-on.basemap-off path.q0-pov-1,.q0-stage.poverty-on.basemap-off path.q0-pov-2{fill-opacity:.88}
-.q0-stage.poverty-on.basemap-off path.q0-pov-3,.q0-stage.poverty-on.basemap-off path.q0-pov-4{fill-opacity:.9}
 .q0-stage.poverty-on.basemap-off path.q0-pov-na{fill-opacity:.7}
 .q0-povleg i.na{background:repeating-linear-gradient(45deg,#c8c8c8 0 2px,#eee 2px 4px)}
 .q0-povleg{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:6px;padding:7px 9px 6px;font-size:11px;color:var(--ink);line-height:1.3;max-width:220px;pointer-events:none}
@@ -113,12 +106,9 @@ svg.q0map.over-ball{cursor:pointer}
 .q0-rd{fill:none;stroke:none;pointer-events:none}
 .q0-stage.demand-on .q0-rd{pointer-events:all;stroke:rgba(63,0,125,.35);stroke-width:.5;vector-effect:non-scaling-stroke;fill-opacity:.62}
 .q0-stage.demand-on .q0-rd.q0-dem{fill:var(--dc);fill-opacity:.66}
-.q0-stage.demand-on .q0-rd.q0-dem-0{fill:#f2f0f7}
-.q0-stage.demand-on .q0-rd.q0-dem-1{fill:#cbc9e2}
-.q0-stage.demand-on .q0-rd.q0-dem-2{fill:#9e9ac8}
-.q0-stage.demand-on .q0-rd.q0-dem-3{fill:#6a51a3;fill-opacity:.65}
-.q0-stage.demand-on .q0-rd.q0-dem-4{fill:#3f007d;fill-opacity:.68}
 .q0-stage.demand-on .q0-rd.q0-dem-na{fill:#9c9c9c;fill-opacity:.55}
+#q0ridings [data-ed]:focus-visible,.q0-donor:focus-visible{outline:2px solid #173b70;outline-offset:1px}
+#q0ridings [data-ed]:focus:not(:focus-visible),.q0-donor:focus:not(:focus-visible){outline:none}
 .q0-stage.demand-on.basemap-off .q0-rd{fill-opacity:.9}
 /* In-demand (est.): MODELLED deep-poverty head count, teal (BrBG teal arm); not purple/blue (other zones), not orange/red (balls, food-bank dots) */
 .q0-stage.need-on .q0-rd.q0-need{fill:var(--nc);fill-opacity:.7}
@@ -345,8 +335,6 @@ button.toptab.active{color:var(--accent);border-bottom-color:var(--accent)}
 /* default subbar (hidden on Map); group modifiers override thickness/feel */
 .subbar{display:flex;align-items:center;min-width:0;border-top:1px solid var(--line)}
 .subbar[hidden]{display:none!important}
-.subbar .tab-i{width:22px;height:22px;padding:0;border:1px solid #c6d4e7;border-radius:50%;background:#fff;color:var(--muted);font-size:11px;font-weight:750;font-style:italic;font-family:Georgia,serif;line-height:20px;display:inline-grid;place-items:center;cursor:pointer;flex:0 0 auto}
-.subbar .tab-i:hover,.subbar .tab-i[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
 .subbar .sub-right{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
 
 /* Toronto: compact navy band (original header typography) + 41px Q1–Q4 row */
@@ -381,9 +369,6 @@ body.tab-retail nav.chrome{border-bottom-color:rgba(11,11,11,.10)}
 .subbar.sub-retail .rr-tabs button.active .n{background:#0b0b0b;border-color:#0b0b0b;color:#fcfcfb;font-weight:600}
 .subbar.sub-retail .rr-tabs .srclink{margin-left:auto;font-weight:400}
 
-.intro-pop{position:absolute;right:8px;top:calc(100% + 4px);z-index:30;max-width:min(420px,calc(100vw - 16px));background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(23,43,77,.16);padding:8px 10px;font-size:12px;line-height:1.45}
-.intro-pop[hidden]{display:none!important}
-body.tab-retail .intro-pop{background:#fcfcfb;color:#0b0b0b;border-color:rgba(11,11,11,.10);box-shadow:0 6px 20px rgba(11,11,11,.12)}
 body.tab-retail .filters,body.tab-retail .footer-nav,body.tab-retail .foot{display:none!important}
 body.tab-toronto .footer-nav,body.tab-toronto .foot{display:none!important}
 body.tab-toronto .heading{margin-bottom:8px}
@@ -878,7 +863,7 @@ body.tab-retail main.wrap{display:none!important}
 #rr .src-meta{grid-column: 1; font-size: 11.5px; color: var(--text-muted);}
 #rr .src-n{grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums;}
 #rr footer.clean a{color: var(--text-secondary);}
-</style></head><body><nav class="chrome"><div class="topbar"><div class="topbar-in" id="nav"></div></div><div class="subbar" id="subnav" hidden></div><div id="intro-pop" class="intro-pop" hidden role="note"></div></nav><main class="wrap"><div class="filters"><label>Food category<select id="cat"></select></label><label>Scenario date<select id="day"></select></label><button class="small" id="reset">Reset filters</button><div class="filter-note">October 1–30, 2026 · Hypothetical operations, historical site coordinates. Filters carry across screens.</div></div><div id="screen"></div><div class="footer-nav"><button class="small" id="prev">← Previous</button><span class="caption" id="progress"></span><button class="small primary" id="next">Next →</button></div><div class="foot">LIS 9721 / CS 9639 · Information Visualization · Standalone T7 · Version 2 · Source workbook unchanged</div></main><div id="rr" hidden><div id="view" class="clean" tabindex="-1"></div><footer class="clean" id="cfoot"></footer></div><div id="tip" class="tooltip"></div><div id="rr-tip" role="tooltip"></div><script src="data.js"></script>
+</style></head><body><nav class="chrome"><div class="topbar"><div class="topbar-in" id="nav"></div></div><div class="subbar" id="subnav" hidden></div></nav><main class="wrap"><div class="filters"><label>Food category<select id="cat"></select></label><label>Scenario date<select id="day"></select></label><button class="small" id="reset">Reset filters</button><div class="filter-note">October 1–30, 2026 · Hypothetical operations, historical site coordinates. Filters carry across screens.</div></div><div id="screen"></div><div class="footer-nav"><button class="small" id="prev">← Previous</button><span class="caption" id="progress"></span><button class="small primary" id="next">Next →</button></div><details class="course tor-disclaimer"><summary>Data sources &amp; limitations</summary><p>Source workbook: Toronto_Food_Rescue_Master_Dataset.xlsx. DineSafe 2023 and 211 Ontario 2020 supply historical coordinates of potential donors and receivers. Site IDs are anonymized; actual participation is not established. FoodGo is a reference for vehicle/time-window structure, not Toronto operations. The workbook also includes 2021 census neighbourhood profiles; they are not used as direct demand or mapped here because neighbourhood boundaries and site-to-neighbourhood joins are absent.</p><p>All kg, availability, capacity, requests, transfers and matching estimates are simulated or derived from the simulation. The spatial reference map uses historical coordinates and a generalized Lake Ontario shoreline (GSHHG/GSHHS intermediate-resolution geography distributed with Basemap). Area names are approximate reference labels, not polygons. The historic/generalized shoreline may not align with individual sites; it is not a street map or municipal boundary. A few sites can overlap the generalized shoreline; this reflects the limited reference geometry, not a conclusion that those locations are offshore. No site locations were moved. Geographical context can be switched off. The external detailed street map requires internet access and does not display the scenario overlay. Sites were selected using historical addresses and approximate coordinate bounds; municipal membership is not independently verified. Grid cells are analytical bins, not neighbourhoods. Unallocated food is not necessarily waste. Candidate matches are independent what-if possibilities, not scheduled or optimized routes or food safety guidance.</p></details><div class="foot">LIS 9721 / CS 9639 · Information Visualization · Standalone T7 · Version 2 · Source workbook unchanged</div></main><div id="rr" hidden><div id="view" class="clean" tabindex="-1"></div><footer class="clean" id="cfoot"></footer></div><div id="tip" class="tooltip"></div><div id="rr-tip" role="tooltip"></div><script src="data.js"></script>
 <script src="geo.js"></script>
 <script src="ours_data.js"></script>
 <script src="geo_ridings.js"></script>
@@ -1576,7 +1561,7 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
       if (st.year >= Y1) st.year = Y0;
       play.textContent = "❚❚ Pause";
       timer = setInterval(() => {
-        if (!svg.node().isConnected) { clearInterval(timer); timer = null; return; } // left the page
+        if (!svg.node().isConnected || !App._rrActive) { clearInterval(timer); timer = null; return; } // left the page
         st.year += 1;
         yearCtl.input.value = st.year; yearCtl.output.textContent = st.year;
         draw();
@@ -1746,6 +1731,7 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
     svg.on("click.clear", (evt) => { if (evt.target === svg.node() && pin) clearPin(); });
     const onKey = (evt) => {
       if (!svg.node().isConnected) { document.removeEventListener("keydown", onKey); return; }
+      if (!App._rrActive) return;
       if (evt.key === "Escape" && pin) clearPin();
     };
     document.addEventListener("keydown", onKey);
@@ -1888,7 +1874,7 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
       play.textContent = "❚❚ Pause";
       draw();
       timer = setInterval(() => {
-        if (!svg.node().isConnected) { clearInterval(timer); timer = null; return; } // left the page
+        if (!svg.node().isConnected || !App._rrActive) { clearInterval(timer); timer = null; return; } // left the page
         st.year += 1;
         yearCtl.input.value = st.year; yearCtl.output.textContent = st.year;
         draw();
@@ -2384,7 +2370,7 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
         .transition(T).attr("width", (r) => (r.missing ? 70 : Math.max(2, x(r.value))));
       g.select(".bar-val").transition(T).attr("x", (r) => LW + (r.missing ? 70 : x(r.value)) + 8);
       g.select(".bar-val").text((r) => (r.missing ? "not reported" : (r.caveats.some((c) => c.includes("at most")) ? "≤ " : "") + f(r.value)));
-      g.select(".bar-den").text((r) => (r.missing ? r.missing : st.denom === "total" ? `${r.s.o.period_label || r.year} · ${r.s.o.geography}` : r.denText));
+      g.select(".bar-den").text((r) => (r.missing ? r.missing : st.denom === "total" ? `${r.s.o.period_label || st.year} · ${r.s.o.geography}` : r.denText));
       g.select(".bar-cav").text((r) => (r.caveats && r.caveats.length ? "⚠ " + r.caveats.join(" · ") : "")).each(function () { App.fitText(d3.select(this), W - LW - 4); });
       App.hover(g, (r) => {
         if (r.missing) return [App.chainName(r.c), [{ value: "not reported", label: r.missing }], "Shown as a hatched stub so the gap is visible instead of the chain dropping out."];
@@ -2866,12 +2852,8 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
     ],
   };
   App.views.r3 = {
-    id: "R3", short: "Impact", q: "How much CO₂e does the rescued food avoid, and how much depends on the factor?", next: ["#r4", "R4 Decide"],
+    id: "R3", short: "Impact", q: "How much CO₂e does the rescued food avoid, and how much depends on the factor?", next: ["#r5", "R5 Trust"],
     tabs: [{ id: "q1", q: "How sure is the CO₂e figure?", vid: "V5", render: (ctx) => App.co2(ctx) }],
-  };
-  App.views.r4 = {
-    id: "R4", short: "Decide", q: "Which banners should an Ontario food-rescue organization approach first?", next: ["#r5", "R5 Trust"],
-    tabs: [{ id: "q1", q: "Which banners fit our limits?", vid: "V6", render: (ctx) => App.picker(ctx) }],
   };
   App.views.r5 = {
     id: "R5", short: "Trust", q: "What does each organization publish, and how solid is it?", next: ["#course", "Course map"],
@@ -3157,11 +3139,11 @@ function geography(){if(!state.refmap)return '';let labels=[['ETOBICOKE',-79.535
 function geographyControls(){return `<label><input id="refmap" type="checkbox" ${state.refmap?'checked':''}> Geographical context</label>`}
 function geoNote(){return `<div class="map-note caption"><span>${state.refmap?'Generalized Lake Ontario shoreline and approximate area labels; not street or municipal boundaries.':'Coordinate view; north is up.'}</span><a href="https://www.openstreetmap.org/#map=11/43.72/-79.37" target="_blank" rel="noopener noreferrer">Open detailed street map ↗</a></div>`}
 function gridLegend(){return `<div class="scale"><span>Unallocated</span><i class="ramp" style="background:linear-gradient(to right,#f4f7fb,#2563b8)"></i><span>Unmet</span><i class="ramp" style="background:linear-gradient(to right,#f4f7fb,#bc582d)"></i><b>0 – ${fmt(gridMax)} kg</b><span>shared, fixed scale</span></div>`}
-function mapBase(){const cx=(L+R)/2,cy=(T+B)/2,invX=x=>(x-cx-state.dx)/state.zoom+cx,invY=y=>(y-cy-state.dy)/state.zoom+cy;let s=`<rect x="${L}" y="${T}" width="${R-L}" height="${B-T}" fill="#f1f5fc" stroke="#d3deee"/>`;for(let i=0;i<=NX;i++){let x=L+i*cw;s+=`<path d="M${x} ${T}V${B}" stroke="#dce5f2" stroke-width=".8"/>`;if(i<NX)s+=`<text x="${x+cw/2}" y="${B+15}" text-anchor="middle" font-size="10" fill="#667891">${(xmin+(invX(x+cw/2)-L)/(R-L)*(xmax-xmin)).toFixed(3)}°</text>`}for(let i=0;i<=NY;i++){let y=T+i*ch;s+=`<path d="M${L} ${y}H${R}" stroke="#dce5f2" stroke-width=".8"/>`;if(i<NY)s+=`<text x="${L-8}" y="${y+ch/2+4}" text-anchor="end" font-size="10" fill="#667891">${(ymax-(invY(y+ch/2)-T)/(B-T)*(ymax-ymin)).toFixed(3)}°</text>`}return s+`<text x="${(L+R)/2}" y="${B+34}" text-anchor="middle" font-size="11" fill="#53657e">Longitude (west → east)</text><text x="14" y="201" transform="rotate(-90 14 201)" text-anchor="middle" font-size="11" fill="#53657e">Latitude (south → north)</text>`}
+function mapBase(){const cx=(L+R)/2,cy=(T+B)/2,invX=x=>(x-cx-state.dx)/state.zoom+cx,invY=y=>(y-cy-state.dy)/state.zoom+cy,showGrid=!(state.q===1&&state.zoom>1);let s=`<rect x="${L}" y="${T}" width="${R-L}" height="${B-T}" fill="#f1f5fc" stroke="#d3deee"/>`;for(let i=0;i<=NX;i++){let x=L+i*cw;if(showGrid)s+=`<path d="M${x} ${T}V${B}" stroke="#dce5f2" stroke-width=".8"/>`;if(i<NX)s+=`<text x="${x+cw/2}" y="${B+15}" text-anchor="middle" font-size="10" fill="#667891">${(xmin+(invX(x+cw/2)-L)/(R-L)*(xmax-xmin)).toFixed(3)}°</text>`}for(let i=0;i<=NY;i++){let y=T+i*ch;if(showGrid)s+=`<path d="M${L} ${y}H${R}" stroke="#dce5f2" stroke-width=".8"/>`;if(i<NY)s+=`<text x="${L-8}" y="${y+ch/2+4}" text-anchor="end" font-size="10" fill="#667891">${(ymax-(invY(y+ch/2)-T)/(B-T)*(ymax-ymin)).toFixed(3)}°</text>`}return s+`<text x="${(L+R)/2}" y="${B+34}" text-anchor="middle" font-size="11" fill="#53657e">Longitude (west → east)</text><text x="14" y="201" transform="rotate(-90 14 201)" text-anchor="middle" font-size="11" fill="#53657e">Latitude (south → north)</text>`}
 function heatColor(v,col){let base=[244,247,251],target=col==='sur'?[37,99,184]:[188,88,45],f=.08+.92*Math.min(1,v/gridMax);return `rgb(${base.map((x,i)=>Math.round(x+(target[i]-x)*f)).join(',')})`}
 function heat(g,interactive=true){let maxS=gridMax,maxU=gridMax;return g.map(c=>{let x=L+(c.i%NX)*cw,y=T+Math.floor(c.i/NX)*ch;let both=state.layer==='both'||state.q===2;let left=both?cw/2:cw;let h='';if((both||state.layer==='sur')&&c.sur)h+=`<rect x="${x+1}" y="${y+1}" width="${left-2}" height="${ch-2}" fill="${heatColor(c.sur,'sur')}"/>`;if((both||state.layer==='un')&&c.un)h+=`<rect x="${x+(both?cw/2:0)+1}" y="${y+1}" width="${left-2}" height="${ch-2}" fill="${heatColor(c.un,'un')}"/>`;if(interactive)h+=`<rect class="interactive" tabindex="0" data-cell="${c.i}" data-tip="${cellName(c.i)} · ${fmt(c.sur)} kg unallocated · ${fmt(c.un)} kg unmet" x="${x+1}" y="${y+1}" width="${cw-2}" height="${ch-2}" fill="transparent" stroke="${state.cell===c.i?'#172b4d':'#d1ddeb'}" stroke-width="${state.cell===c.i?2:0.65}"/><text x="${x+4}" y="${y+11}" font-size="9" fill="#405471" pointer-events="none">${cellName(c.i)}</text>`;return h}).join('')}
 function nodes(a,mode){return sites.filter(s=>mode!=='site'||state.kind==='both'||s.kind===state.kind).map(s=>{let [x,y]=pos(s),v=a[s.id],active=!!v.count,sel=state.site===s.id,dim=mode==='network'&&((state.site&&!sel)||(state.edge&&!state.edge.split('-').includes(s.id)));let fill=s.kind==='donor'?'#2563b8':'#bc582d',r=mode==='network'?4.5:5.8;let attr=`class="interactive" tabindex="0" data-site="${s.id}" data-tip="${s.id} · ${s.kind} · ${fmt(v.kg)} kg ${s.kind==='donor'?'offered':'requested'}" fill="${fill}" stroke="${sel?'#142b4d':'white'}" stroke-width="${sel?3:1.2}" opacity="${sel?1:dim?.24:active?.95:.25}"`;return s.kind==='donor'?`<circle cx="${x}" cy="${y}" r="${sel?r+3:r}" ${attr}/>`:`<path d="M${x} ${y-r-1}L${x+r+1} ${y}L${x} ${y+r+1}L${x-r-1} ${y}Z" ${attr}/>`}).join('')}
-function map(inner){return `<svg class="map" id="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Toronto spatial reference map of historical sites and simulated activity"><defs><clipPath id="clip"><rect x="${L}" y="${T}" width="${R-L}" height="${B-T}"/></clipPath><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#514b9b"/></marker></defs>${mapBase()}<g clip-path="url(#clip)"><g transform="translate(${(1-state.zoom)*(L+R)/2+state.dx} ${(1-state.zoom)*(T+B)/2+state.dy}) scale(${state.zoom})">${geography()}${inner}</g></g><text x="${R-7}" y="${T+14}" text-anchor="end" font-size="10" fill="#53657e">N ↑</text></svg>`}
+function map(inner){return `<svg class="map" id="map" viewBox="0 0 ${W} ${H}" role="group" aria-label="Toronto spatial reference map of historical sites and simulated activity"><defs><clipPath id="clip"><rect x="${L}" y="${T}" width="${R-L}" height="${B-T}"/></clipPath><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#514b9b"/></marker></defs>${mapBase()}<g clip-path="url(#clip)"><g transform="translate(${(1-state.zoom)*(L+R)/2+state.dx} ${(1-state.zoom)*(T+B)/2+state.dy}) scale(${state.zoom})">${geography()}${inner}</g></g><text x="${R-7}" y="${T+14}" text-anchor="end" font-size="10" fill="#53657e">N ↑</text></svg>`}
 function zoomButtons(){return `<div class="toolbar"><button class="small" id="minus" aria-label="Zoom out">−</button><button class="small" id="plus" aria-label="Zoom in">+</button><button class="small" id="homeMap">Fit</button></div>`}
 function siteDetail(a,t){if(!state.site)return `<h3>Explore a location</h3><p class="muted">Select a donor circle or receiver diamond. The selected site's totals and food categories will appear here.</p><div class="detail-block">${row('Potential donors',D.donors.length)}${row('Potential receivers',D.receivers.length)}${row('Donors with offers',D.donors.filter(s=>a[s.id].count).length)}${row('Receivers with requests',D.receivers.filter(s=>a[s.id].count).length)}</div><div class="callout">Site coordinates are historical; all activity is simulated.</div>`;let s=S[state.site],v=a[s.id],don=s.kind==='donor',rs=(don?t.o:t.r).filter(r=>r[don?'donor':'receiver']===s.id);return `<div class="eyebrow">${don?'Potential donor':'Potential receiver'}</div><div class="detail-title">${s.id}</div><p class="caption">${don?s.type+' · ':''}${s.zone} demo zone · ${s.lat.toFixed(4)}, ${s.lon.toFixed(4)}</p>${row(don?'Offered':'Requested',fmt(v.kg)+' kg')}${row(don?'Transferred':'Received',fmt(v.done)+' kg')}${row(don?'Unallocated':'Unmet',fmt(v.left)+' kg')}${bar(v.done,v.kg,'#2563b8')}${!don?row('Daily intake limit (sim.)',s.cap+' kg')+row('Cold storage (sim.)',s.cold):''}<div class="detail-block"><h3>Food categories</h3>${D.cats.map(c=>{let n=sum(rs.filter(r=>r.cat===c.id),'kg');return n?row(c.name,fmt(n)+' kg')+bar(n,v.kg,'#2563b8'):''}).join('')||'<p class="caption">No activity under these filters.</p>'}</div><div class="site-nav"><button class="small" id="goNetwork">View transfer network →</button>${don?'<button class="small" id="goMatches" data-donor="'+s.id+'">Explore remaining offers →</button>':''}</div>`}
 function q1(t,a){return `<div class="layout"><section class="panel"><div class="panelhead"><h3>Potential food rescue sites</h3><div class="toolbar"><label>Sites <select id="kind"><option value="both" ${state.kind==='both'?'selected':''}>Both</option><option value="donor" ${state.kind==='donor'?'selected':''}>Donors</option><option value="receiver" ${state.kind==='receiver'?'selected':''}>Receivers</option></select></label>${zoomButtons()}</div></div><div class="legend"><span><i class="dot"></i>Donor</span><span><i class="square"></i>Receiver</span><span>Faded = no activity</span>${geographyControls()}</div>${map(nodes(a,'site'))}${geoNote()}<p class="caption">Select a symbol for details. Zoom in and drag to pan.</p></section><aside class="panel">${siteDetail(a,t)}</aside></div>`}
@@ -3170,7 +3152,8 @@ function q2(t,a){let g=cells(a),c=state.cell===null?null:g[state.cell];let scope
 function aggregate(f){let m={};for(let r of f){let id=r.donor+'-'+r.receiver;let v=m[id]??={id,donor:r.donor,receiver:r.receiver,kg:0,count:0};v.kg+=r.kg;v.count++}return Object.values(m).sort((a,b)=>b.kg-a.kg)}
 function q3(t,a){let all=aggregate(t.f),filtered=state.site?all.filter(e=>e.donor===state.site||e.receiver===state.site):all,edges=filtered.slice(0,state.linkLimit),max=Math.max(1,...all.map(e=>e.kg));let paths=[...edges].sort((a,b)=>(a.id===state.edge)-(b.id===state.edge)).map(e=>{let [x,y]=pos(S[e.donor]),[xx,yy]=pos(S[e.receiver]),dx=xx-x,dy=yy-y,len=Math.hypot(dx,dy)||1,ex=xx-dx/len*8,ey=yy-dy/len*8,sel=state.edge===e.id;return `<path d="M${x} ${y}L${ex} ${ey}" stroke="${sel?'#173b70':'#514b9b'}" stroke-width="${Math.max(.7,5*e.kg/max)}" stroke-opacity="${sel?1:state.edge?.16:.6}" fill="none" ${state.edge&&!sel?'':'marker-end="url(#arr)"'}/><path class="interactive" tabindex="0" data-edge="${e.id}" data-tip="${e.donor} → ${e.receiver} · ${fmt(e.kg)} kg" d="M${x} ${y}L${ex} ${ey}" stroke="transparent" stroke-width="10" fill="none"/>`}).join('');let e=all.find(e=>e.id===state.edge);return `<div class="layout"><section class="panel"><div class="panelhead"><h3>Simulated donor → receiver flows</h3><div class="toolbar"><label class="blend"><input id="overlay" type="checkbox" ${state.overlay?'checked':''}>Blend network + gap grid</label>${zoomButtons()}</div></div><div class="legend"><span><i class="dot"></i>Donor</span><span><i class="square"></i>Receiver</span><span class="linkLegend">Link width: <i class="linkSample" style="border-top-width:${Math.max(.7,5*.25)}px"></i>${fmt(Math.round(max*.25))} kg <i class="linkSample" style="border-top-width:5px"></i>${fmt(max)} kg</span>${geographyControls()}</div>${state.overlay?gridLegend():''}<div class="q3status"><span class="caption">Showing ${edges.length} of ${filtered.length} links · ${fmt(sum(edges,'kg'))} of ${fmt(sum(filtered,'kg'))} kg</span><div class="toolbar"><label>Link limit <select id="linkLimit"><option>20</option><option>40</option><option>100</option><option value="9999">All</option></select></label>${state.site||state.edge?'<button class="small" id="clearNetwork">Clear selection</button>':''}</div></div>${map((state.overlay?heat(cells(a),false):'')+paths+nodes(a,'network'))}${geoNote()}<p class="caption">Straight connections, not road routes. ${state.overlay?'Grid halves share the fixed scale used in Q2.':''}</p></section><aside class="panel"><h3>${e?'Selected connection':state.site?'Connections for '+state.site:'Largest connections'}</h3>${e?`<div class="detail-title">${e.donor} → ${e.receiver}</div>${row('Transferred',fmt(e.kg)+' kg')}${row('Deliveries',e.count)}<div class="detail-block">${D.cats.map(c=>{let n=sum(t.f.filter(r=>r.donor===e.donor&&r.receiver===e.receiver&&r.cat===c.id),'kg');return n?row(c.name,fmt(n)+' kg'):''}).join('')}</div>`:'<p class="caption">Select a node to isolate its connections, or select a link to inspect its quantities.</p>'}<div class="scroll">${edges.map(e=>`<button class="listbutton ${state.edge===e.id?'selected':''}" data-edge="${e.id}">${e.donor} → ${e.receiver}<b>${fmt(e.kg)} kg</b></button>`).join('')||'<p class="caption">No transfers in this selection.</p>'}</div>${state.site&&S[state.site].kind==='donor'?`<div class="site-nav"><button class="small" id="goMatches" data-donor="${state.site}">Explore remaining offers →</button></div>`:e?`<div class="site-nav"><button class="small" id="goMatches" data-donor="${e.donor}">Explore donor’s remaining offers →</button></div>`:''}<div class="callout">Switch on <b>Blend network + gap grid</b> to compare completed flows with remaining needs.</div></aside></div>`}
 function minOf(s,day){return Math.round((Date.parse(s)-Date.parse(day+'T00:00'))/60000)}function hh(n){return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`}function shift(s){let [h,m]=s.split(':').map(Number);return h*60+m}function dist(a,b){let rad=x=>x*Math.PI/180,p=rad(b.lat-a.lat),q=rad(b.lon-a.lon);return 6371*2*Math.asin(Math.sqrt(Math.sin(p/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(q/2)**2))}
-function matches(o){let cold=C[o.cat].cold==='Yes',day=o.day,dayFlows=D.flows.filter(f=>f.day===day),out=[];for(let r of D.demand.filter(r=>r.day===day&&r.cat===o.cat&&r.left>0)){let s=S[r.receiver],received=dayFlows.filter(f=>f.receiver===r.receiver),cap=s.cap-sum(received,'kg'),coldCap=cold?s.coldCap-sum(received.filter(f=>C[f.cat].cold==='Yes'),'kg'):Infinity;if(cold&&s.cold!=='Yes')continue;let km=dist(S[o.donor],s),duration=Math.max(15,Math.ceil((km/25*60+10)/5)*5);for(let v of D.vehicles){if(cold&&v.cold!=='Yes')continue;let kg=Math.min(o.left,r.left,v.cap,cap,coldCap);if(kg<=0)continue;let start=Math.max(minOf(o.ready,day),shift(v.start),minOf(r.start,day)-duration),latest=Math.min(minOf(o.by,day),shift(v.end)-duration,minOf(o.use,day)-duration,minOf(r.end,day)-duration);let busy=dayFlows.filter(f=>f.vehicle===v.id).map(f=>[minOf(f.pickup,day),minOf(f.delivery,day)]).sort((a,b)=>a[0]-b[0]);for(let [a,b] of busy){if(start+duration<=a)break;if(start<b&&start+duration>a)start=b}if(start>latest)continue;out.push({r,v,kg,km,duration,start,end:start+duration,busy,cap,coldCap})}}return out.sort((a,b)=>b.kg-a.kg||a.km-b.km||a.start-b.start)}
+const matchCache=new Map();
+function matches(o){if(matchCache.has(o.id))return matchCache.get(o.id);let cold=C[o.cat].cold==='Yes',day=o.day,dayFlows=D.flows.filter(f=>f.day===day),out=[];for(let r of D.demand.filter(r=>r.day===day&&r.cat===o.cat&&r.left>0)){let s=S[r.receiver],received=dayFlows.filter(f=>f.receiver===r.receiver),cap=s.cap-sum(received,'kg'),coldCap=cold?s.coldCap-sum(received.filter(f=>C[f.cat].cold==='Yes'),'kg'):Infinity;if(cold&&s.cold!=='Yes')continue;let km=dist(S[o.donor],s),duration=Math.max(15,Math.ceil((km/25*60+10)/5)*5);for(let v of D.vehicles){if(cold&&v.cold!=='Yes')continue;let kg=Math.min(o.left,r.left,v.cap,cap,coldCap);if(kg<=0)continue;let start=Math.max(minOf(o.ready,day),shift(v.start),minOf(r.start,day)-duration),latest=Math.min(minOf(o.by,day),shift(v.end)-duration,minOf(o.use,day)-duration,minOf(r.end,day)-duration);let busy=dayFlows.filter(f=>f.vehicle===v.id).map(f=>[minOf(f.pickup,day),minOf(f.delivery,day)]).sort((a,b)=>a[0]-b[0]);for(let [a,b] of busy){if(start+duration<=a)break;if(start<b&&start+duration>a)start=b}if(start>latest)continue;out.push({r,v,kg,km,duration,start,end:start+duration,busy,cap,coldCap})}}const res=out.sort((a,b)=>b.kg-a.kg||a.km-b.km||a.start-b.start);matchCache.set(o.id,res);return res}
 function timeline(o,m){let day=o.day,lo=6*60,hi=20*60,x=n=>140+(Math.max(lo,Math.min(hi,n))-lo)/(hi-lo)*560;let rows=[['Offer pickup window',minOf(o.ready,day),minOf(o.by,day),'#2563b8'],['Receiver acceptance',minOf(m.r.start,day),minOf(m.r.end,day),'#bc582d'],['Vehicle shift',shift(m.v.start),shift(m.v.end),'#a0acbf'],['Proposed trip',m.start,m.end,'#514b9b']];let s='';for(let h=6;h<=20;h+=2)s+=`<line x1="${x(h*60)}" y1="25" x2="${x(h*60)}" y2="188" stroke="#dce5f2"/><text x="${x(h*60)}" y="16" font-size="10" text-anchor="middle" fill="#53657e">${h}:00</text>`;rows.forEach(([name,a,b,col],i)=>{let y=37+i*40;s+=`<text x="130" y="${y+12}" text-anchor="end" font-size="11" fill="#172b4d">${name}</text><rect x="${x(a)}" y="${y}" width="${Math.max(1,x(b)-x(a))}" height="19" rx="4" fill="${col}"/>`;if(i===2)for(let [u,v] of m.busy)s+=`<rect x="${x(u)}" y="${y}" width="${Math.max(1,x(v)-x(u))}" height="19" fill="#586273"/>`;if(i===3)s+=`<text x="${x(a)}" y="${y+32}" font-size="10" fill="#514b9b">${hh(a)}–${hh(b)}</text>`});return `<svg viewBox="0 0 720 210" aria-label="Time windows and proposed transfer"><title>Time windows and proposed transfer</title>${s}</svg>`}
 function q4(t){let offers=t.o.filter(o=>o.left>0&&(!state.offerDonor||o.donor===state.offerDonor)),o=offers.find(o=>o.id===state.offer);if(!o){o=offers.find(o=>matches(o).some(m=>m.kg>=20))||offers.find(o=>matches(o).length)||offers[0];state.offer=o?.id;state.candidate=0}let ms=o?matches(o):[],m=ms[state.candidate]||ms[0];return `<div class="layout"><section class="panel"><div class="panelhead"><h3>Explore a possible additional transfer</h3>${state.offerDonor?`<button class="small" id="clearDonor">All donors (clear ${state.offerDonor})</button>`:''}</div><label>Unallocated offer<select id="offer" style="width:100%">${offers.map(o=>`<option value="${o.id}" ${o.id===state.offer?'selected':''}>${o.id} · ${o.donor} · Oct ${Number(o.day.slice(-2))} · ${catName(o.cat)} · ${o.left} kg remaining</option>`).join('')||'<option>No unallocated offers</option>'}</select></label>${o?`<div class="q4summary"><span><b>${fmt(o.left)} kg</b> available</span><span>Pickup ${o.ready.slice(11)}–${o.by.slice(11)}</span><span>Use-by ${o.use.replace('T',' ')}</span><span>Cold chain: ${C[o.cat].cold}</span></div>`:''}${m?`<div class="timeline"><h3>Time-window alignment</h3>${timeline(o,m)}<div class="legend"><span style="color:#2563b8">Blue = pickup</span><span style="color:#bc582d">Orange = acceptance</span><span>Gray = vehicle / existing trips</span><span style="color:#514b9b">Indigo = proposed trip</span></div></div>`:''}<div class="detail-block"><h3>${ms.length} candidate receiver–vehicle combinations</h3><p class="caption">Sorted by transferable kg, then shortest straight-line distance. Each row is an independent alternative; do not sum them.</p><div class="tablewrap scroll"><table><thead><tr><th>Receiver / request</th><th>Vehicle</th><th>kg</th><th>km</th><th>Pickup</th></tr></thead><tbody>${ms.map((m,i)=>`<tr class="pick ${i===state.candidate?'selected':''}" tabindex="0" data-candidate="${i}"><td>${m.r.receiver} / ${m.r.id}</td><td>${m.v.id}</td><td>${m.kg}</td><td>${m.km.toFixed(1)}</td><td>${hh(m.start)}</td></tr>`).join('')||'<tr><td colspan="5">No feasible additional match under these assumptions.</td></tr>'}</tbody></table></div></div></section><aside class="panel"><h3>${m?'Selected candidate':'Matching constraints'}</h3>${m?`<div class="detail-title">${o.donor} → ${m.r.receiver}</div><span class="chip">Scenario-feasible, not booked</span><div class="impact"><strong>${fmt(m.kg)} kg</strong> potentially redistributed<div class="caption">Request unmet: ${m.r.left} → ${m.r.left-m.kg} kg · ${Math.round(100*m.kg/m.r.left)}% covered</div>${bar(m.kg,m.r.left,'#2563b8')}<div class="caption">Offer unallocated: ${o.left} → ${o.left-m.kg} kg · ${Math.round(100*m.kg/o.left)}% used</div>${bar(m.kg,o.left,'#2563b8')}</div>${row('Request / vehicle',m.r.id+' / '+m.v.id)}${row('Vehicle capacity',m.v.cap+' kg')}${row('Receiver daily capacity left',m.cap+' kg')}${row('Cold intake capacity left',Number.isFinite(m.coldCap)?m.coldCap+' kg':'Not required')}${row('Refrigerated vehicle',m.v.cold)}${row('Estimated duration',m.duration+' min')}${row('Straight-line distance',m.km.toFixed(2)+' km')}${row('Proposed pickup / delivery',hh(m.start)+' / '+hh(m.end))}<p class="caption">An independent what-if trip. Baseline totals do not change.</p>`:'<p class="caption">Choose another offer or change the category/date filter.</p>'}<details class="detail-block compact-details"><summary>What the model checks & assumptions</summary><p class="caption">Same date and category; remaining quantities; vehicle and receiver capacity; refrigeration; pickup, acceptance and use-by windows; vehicle shift and existing trip overlap.</p><div class="callout warn">Travel estimate: 25 km/h straight-line + 10 min handling, rounded up to 5 min (minimum 15). No road network, repositioning time or routing optimization. Not a food safety assessment.</div></details></aside></div>`}
 const course=[['Exploration','Locate and recognize sites; compare selected site attributes.','Coordinate + Token (Area as reference context)','Position encodes historical coordinates; shape and hue distinguish entity type; opacity indicates filtered activity.','Filtering, selecting, drilling; click and zoom/pan.','Spatial overview with linked details.'],['Diagnosis','Detect and compare spatial concentrations of remaining supply and need.','Coordinate + Cell + Spectrum; linked bars','Cell position encodes location; split cells encode two quantities using a shared fixed intensity scale. Paired bars share a kg scale within the selected view.','Filtering, selecting, comparing; click a cell, change layer.','Suppression and zoom/pan; linked detail.'],['Exploration / reasoning','Trace relationships and compare transfer quantities with remaining gaps.','Coordinate + Token + Link; optional Cell + Spectrum','Position, shape, link direction and width; user-controlled overlay combines grid and network.','Filtering, selecting, drilling, comparing and user-controlled blending; toggle the gap grid and select links.','Suppression via link limit; zoom/pan and linked detail.'],['Decision-making','Evaluate a possible additional trip against multiple constraints.','List + Coordinate + Track','Rows encode alternative matches; horizontal position and length encode time windows and trip duration.','Filtering, selecting, comparing, what-if examination; select offer and candidate.','Scrolling and linked detail; candidate time-window context.']];
@@ -3239,11 +3222,10 @@ function q0PovertyTip(name,rec){
   }else bits.push('no data');
   return bits.join(' · ');
 }
-/* continuous purple scale for LIM-AT %, 5..20+ (clamped) */
 /* ColorBrewer Blues, capped at a mid-dark blue so blue meal-program dots stay legible */
 const Q0_POV_STOPS=[[5,'#eff3ff'],[8.75,'#c6dbef'],[12.5,'#9ecae1'],[16.25,'#6baed6'],[20,'#4292c6']];
 function q0PovertyLegend(){
-  return q0LegCard({title:'Low income',unit:'% of people (LIM-AT), 2021',stops:Q0_POV_STOPS,ticks:['5%','10%','15%','20%+'],sw:[{cls:'na',style:'',label:'no data'}]});
+  return q0LegCard({title:'Low income',unit:'% of people (LIM-AT), income yr 2020',stops:Q0_POV_STOPS,ticks:['5%','10%','15%','20%+'],sw:[{cls:'na',style:'',label:'no data'}]});
 }
 function q0Counts(){
   const c={food_bank:0,meal_program:0,food_delivery:0,other_food_program:0};
@@ -3267,7 +3249,7 @@ function q0(t,a){
   const pov=((Q0.zone==='demand'||Q0.zone==='need')?' demand-on':'')+((Q0.zone==='need'||Q0.zone==='needtilt')?' need-on':'')+(Q0.zone==='needtilt'?' needtilt-on':'')+(Q0.zone==='tank'?' tank-on':'')+(Q0.zone==='bivar'?' bivar-on':'')+(Q0.zone==='imbal'?' imbal-on':'')+(Q0.zone==='imbal2'?' imbal2-on':'')+(Q0.zone==='prism'?' prism-on':'')+(Q0.poverty?' poverty-on':'');
   const bm=Q0.basemap?' checked':'';
   const povOn=Q0.poverty?' checked':'';
-  return `<div class="q0"><div class="q0-bar"><div class="q0-leg">${q0Legend()}<label class="q0-toggle"><input type="checkbox" id="q0basemap"${bm}>Basemap</label><button class="small" id="q0out" aria-label="Zoom out">−</button><button class="small" id="q0in" aria-label="Zoom in">+</button></div><div class="toolbar"><span class="q0-zones"><label><input type="radio" name="q0zone" value="demand"${Q0.zone==='demand'?' checked':''}>Food bank</label><label title="Modelled estimate: people in deep poverty (below half the LIM-AT line)"><input type="radio" name="q0zone" value="need"${Q0.zone==='need'?' checked':''}>In-demand</label><label><input type="radio" name="q0zone" value="delivery"${Q0.zone==='delivery'?' checked':''}>Food delivery</label><label title="Fake 3D of the supply-to-need ratio versus the typical riding. Raise shortage or surplus in the legend. Flat ground is typical."><input type="radio" name="q0zone" value="prism"${Q0.zone==='prism'?' checked':''}>Supply vs demand</label></span></div></div><div class="q0-stage${off}${pov}" id="q0stage"><svg class="q0map" id="q0map" role="img" aria-label="Map of Ontario food banks and food programs"></svg><div class="q0-ulocknote" id="q0ulock" hidden>Finish or cancel the active delivery</div>${q0GearHtml()}<div class="q0-dock" id="q0dock"><div class="q0-dock-row"><div class="q0-delivsw" id="q0delivsw"${Q0.zone==='delivery'?'':' hidden'} role="group" aria-label="Food delivery view"><button type="button" data-deliv="reach" class="${Q0.deliv!=='dots'?'on':''}">Reach</button><button type="button" data-deliv="dots" class="${Q0.deliv==='dots'?'on':''}">Dots</button></div><div class="q0-delivsw q0-needsw" id="q0needsw"${(Q0.zone==='need'||Q0.zone==='needtilt')?'':' hidden'} role="group" aria-label="In-demand view"><button type="button" data-need="n" class="${Q0.needView!=='per1k'?'on':''}">Count</button><button type="button" data-need="per1k" class="${Q0.needView==='per1k'?'on':''}">Per 1,000</button></div><div class="q0-dock-col"><div class="q0-sizeleg${Q0.zone==='demand'&&Q0.donors===false?' off':''}" id="q0sizeleg"${(Q0.zone==='demand'||q0DonorsOn())?'':' hidden'}>${q0SizeLegend()}</div><div class="q0-povleg" id="q0povleg"${Q0.zone==='uber'?' hidden':''}>${Q0.zone==='demand'?q0DemandLegend():Q0.zone==='need'||Q0.zone==='needtilt'?q0NeedLegend():Q0.zone==='tank'?q0TankLegend():Q0.zone==='bivar'?q0BivarLegend():Q0.zone==='imbal'?q0ImbalLegend():Q0.zone==='imbal2'?q0Imbal2Legend():Q0.zone==='prism'?q0PrismLegend():Q0.zone==='delivery'?q0DeliveryLegend():q0PovertyLegend()}</div></div></div></div>${q0UFloatsHtml()}<div class="q0-dpanel" id="q0dpanel" hidden></div><div class="q0-rpanel" id="q0rpanel" hidden></div><div class="q0-attrib">Tiles © <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>, TomTom, Garmin, FAO, NOAA, USGS · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</div></div></div>`;
+  return `<div class="q0"><div class="q0-bar"><div class="q0-leg">${q0Legend()}<label class="q0-toggle"><input type="checkbox" id="q0basemap"${bm}>Basemap</label><button class="small" id="q0out" aria-label="Zoom out">−</button><button class="small" id="q0in" aria-label="Zoom in">+</button></div><div class="toolbar"><span class="q0-zones"><label><input type="radio" name="q0zone" value="demand"${Q0.zone==='demand'?' checked':''}>Food bank</label><label title="Modelled estimate: people in deep poverty (below half the LIM-AT line)"><input type="radio" name="q0zone" value="need"${Q0.zone==='need'?' checked':''}>In-demand</label><label><input type="radio" name="q0zone" value="delivery"${Q0.zone==='delivery'?' checked':''}>Food delivery</label><label title="Fake 3D of the supply-to-need ratio versus the typical riding. Raise shortage or surplus in the legend. Flat ground is typical."><input type="radio" name="q0zone" value="prism"${Q0.zone==='prism'?' checked':''}>Supply vs demand</label></span></div></div><div class="q0-stage${off}${pov}" id="q0stage"><svg class="q0map" id="q0map" role="group" aria-label="Map of Ontario food banks and food programs"></svg><div class="q0-ulocknote" id="q0ulock" hidden>Finish or cancel the active delivery</div>${q0GearHtml()}<div class="q0-dock" id="q0dock"><div class="q0-dock-row"><div class="q0-delivsw" id="q0delivsw"${Q0.zone==='delivery'?'':' hidden'} role="group" aria-label="Food delivery view"><button type="button" data-deliv="reach" class="${Q0.deliv!=='dots'?'on':''}">Reach</button><button type="button" data-deliv="dots" class="${Q0.deliv==='dots'?'on':''}">Dots</button></div><div class="q0-delivsw q0-needsw" id="q0needsw"${(Q0.zone==='need'||Q0.zone==='needtilt')?'':' hidden'} role="group" aria-label="In-demand view"><button type="button" data-need="n" class="${Q0.needView!=='per1k'?'on':''}">Count</button><button type="button" data-need="per1k" class="${Q0.needView==='per1k'?'on':''}">Per 1,000</button></div><div class="q0-dock-col"><div class="q0-sizeleg${Q0.zone==='demand'&&Q0.donors===false?' off':''}" id="q0sizeleg"${(Q0.zone==='demand'||q0DonorsOn())?'':' hidden'}>${q0SizeLegend()}</div><div class="q0-povleg" id="q0povleg"${Q0.zone==='uber'?' hidden':''}>${Q0.zone==='demand'?q0DemandLegend():Q0.zone==='need'||Q0.zone==='needtilt'?q0NeedLegend():Q0.zone==='tank'?q0TankLegend():Q0.zone==='bivar'?q0BivarLegend():Q0.zone==='imbal'?q0ImbalLegend():Q0.zone==='imbal2'?q0Imbal2Legend():Q0.zone==='prism'?q0PrismLegend():Q0.zone==='delivery'?q0DeliveryLegend():q0PovertyLegend()}</div></div></div></div>${q0UFloatsHtml()}<div class="q0-dpanel" id="q0dpanel" hidden></div><div class="q0-rpanel" id="q0rpanel" hidden></div><div class="q0-attrib">Tiles © <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>, TomTom, Garmin, FAO, NOAA, USGS · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</div></div></div>`;
 }
 /* Q0 donor balls: one solid circle per food bank (area ~ total food input, lb).
    Hover "breaks down" the ball into a donut of published donor categories. */
@@ -3315,7 +3297,7 @@ function q0DonorLayer(){
   const hidden=q0DonorsOn()?'':' display="none"';
   return `<g id="q0donorlayer"${hidden}>`+list.map(_d=>{
     const x=Q0_WORLD.X(_d.lon),y=Q0_WORLD.Y(_d.lat),base=`translate(${x.toFixed(6)} ${y.toFixed(6)})`,r=q0BallR(_d.total_lb).toFixed(2);
-    return `<g class="q0-donor" data-q0pt="1" data-base="${base}" data-donor="${_d.id}" transform="${base}"><circle class="q0-ball" r="${r}"/><g class="q0-wedges"></g><circle class="q0-hit" r="${r}"/></g>`;
+    return `<g class="q0-donor" tabindex="0" role="button" aria-label="${q0Esc(_d.name+' donor mix')}" data-tip="${q0Esc(_d.name+' · click for donor mix')}" data-q0pt="1" data-base="${base}" data-donor="${_d.id}" transform="${base}"><circle class="q0-ball" r="${r}"/><g class="q0-wedges"></g><circle class="q0-hit" r="${r}"/></g>`;
   }).join('')+`</g>`;
 }
 function q0FmtShort(n){return n>=1e6?(Math.round(n/1e5)/10)+'M lb':Math.round(n/1e3)+'k lb'}
@@ -3559,7 +3541,7 @@ function q0TankInfo(id){
 function q0TankParts(ratio){
   const pct=Math.round(ratio*100),bars=Math.min(99,Math.floor(ratio)),frac=ratio-Math.floor(ratio);
   const over=ratio>1?(frac<1e-9?1:frac):0;
-  const tag=ratio>1?'×'+Math.max(1,frac<1e-9?bars:bars):'';
+  const tag=ratio>1?'×'+Math.max(1,bars):'';
   const extra=ratio>1?(frac<1e-9?` (x${Math.max(1,bars)})`:` (x${bars} + ${Math.round(frac*100)}%)`):'';
   return {pct,bars,frac,over,tag,extra};
 }
@@ -3661,7 +3643,7 @@ function q0BivarPaint(){
     const info=q0BivarInfo(p.dataset.ed);
     p.classList.toggle('q0-bv',info.ok);p.classList.toggle('q0-bv-na',!info.ok);
     if(info.ok)p.style.setProperty('--bv',info.col);else p.style.removeProperty('--bv');
-    p.setAttribute('data-tip',q0Esc((info.name?info.name+' · ':'')+(info.ok?info.label+' · supply '+info.sup+', need '+info.need+' per 1,000':'no data')));
+    p.setAttribute('data-tip',(info.name?info.name+' · ':'')+(info.ok?info.label+' · supply '+info.sup+', need '+info.need+' per 1,000':'no data'));
   });
   const lift=$('q0rdlift'),hl=$('q0rdhl');
   if(on&&lift&&hl&&lift.dataset.ed){const p=q0RidingPath(lift.dataset.ed);if(p)hl.style.setProperty('--lc',q0RidingFill(p))}
@@ -3718,7 +3700,7 @@ function q0ImbalPaint(){
     const info=q0ImbalInfo(p.dataset.ed);
     p.classList.toggle('q0-bv',info.ok);p.classList.toggle('q0-bv-na',!info.ok);
     if(info.ok)p.style.setProperty('--bv',info.col);else p.style.removeProperty('--bv');
-    p.setAttribute('data-tip',q0Esc((info.name?info.name+' · ':'')+(info.ok?info.label+' · supply '+info.sup+', need '+info.need+' per 1,000, ratio '+info.ratio.toFixed(2)+'×':'no data')));
+    p.setAttribute('data-tip',(info.name?info.name+' · ':'')+(info.ok?info.label+' · supply '+info.sup+', need '+info.need+' per 1,000, ratio '+info.ratio.toFixed(2)+'×':'no data'));
   });
   const lift=$('q0rdlift'),hl=$('q0rdhl');
   if(lift&&hl&&lift.dataset.ed){const p=q0RidingPath(lift.dataset.ed);if(p)hl.style.setProperty('--lc',q0RidingFill(p))}
@@ -3762,7 +3744,7 @@ function q0Imbal2Paint(){
     const info=q0Imbal2Info(p.dataset.ed);
     p.classList.toggle('q0-bv',info.ok);p.classList.toggle('q0-bv-na',!info.ok);
     if(info.ok)p.style.setProperty('--bv',info.col);else p.style.removeProperty('--bv');
-    p.setAttribute('data-tip',q0Esc((info.name?info.name+' · ':'')+(info.ok?info.label+' · supply '+info.sup+', need '+info.need+' per 1,000, ratio '+info.ratio.toFixed(2)+'×':'no data')));
+    p.setAttribute('data-tip',(info.name?info.name+' · ':'')+(info.ok?info.label+' · supply '+info.sup+', need '+info.need+' per 1,000, ratio '+info.ratio.toFixed(2)+'×':'no data'));
   });
   const lift=$('q0rdlift'),hl=$('q0rdhl');
   if(lift&&hl&&lift.dataset.ed){const p=q0RidingPath(lift.dataset.ed);if(p)hl.style.setProperty('--lc',q0RidingFill(p))}
@@ -4001,7 +3983,7 @@ function q0PrismBuild(){
       if(!_cp){_cp=`q0pz${_g}c${_nc++}`;_cm.set(_k,_cp);_clips+=`<clipPath id="${_cp}"><rect x="${_f(_b[0]-_e)}" y="${_f(_y0)}" width="${_f(_b[2]-_b[0]+2*_e)}" height="${_f(_y1-_y0+_vo)}"/></clipPath>`}
     }
     const _o=_a.r.p;
-    return `<path class="${_o.getAttribute('class')}" style="--bv:${_a.r.col}" data-ed="${_a.r.id}" data-tip="${q0Esc(_o.getAttribute('data-tip'))}" transform="translate(0 ${_f(-_a.hw)})"${_cp?` clip-path="url(#${_cp})"`:''} d="${_a.g.d}"/>`;
+    return `<path class="${_o.getAttribute('class')}" tabindex="0" style="--bv:${_a.r.col}" data-ed="${_a.r.id}" data-tip="${q0Esc(_o.getAttribute('data-tip'))}" transform="translate(0 ${_f(-_a.hw)})"${_cp?` clip-path="url(#${_cp})"`:''} d="${_a.g.d}"/>`;
   };
   const _fw=new Map(),_rec=[];
   for(const _p of _free)if(!_p.t){const _k=_p.a.i*4+_p.l;let _u=_fw.get(_k);if(!_u){_u={a:_p.a,l:_p.l,d:'',e:[]};_fw.set(_k,_u)}_u.d+=_p.d;_u.e.push(_p.e)}
@@ -4101,7 +4083,10 @@ function q0TankPanelHtml(id,cid){
   const view=(cid&&cid!==id)?cid:id;
   return `<div class="q0-rest"><div class="q0-tankblock">${q0TankLineHtml(q0TankInfo(view))}</div></div>`;
 }
+let q0TankBBox=new Map(),q0TankTimer=null;
+function q0RidingBBox(id,p){let b=q0TankBBox.get(id);if(!b){try{b=p.getBBox()}catch(_e){return null}q0TankBBox.set(id,b)}return b}
 function q0TankPaint(){
+  clearTimeout(q0TankTimer);q0TankTimer=null;
   const g=$('q0tanks');if(!g)return;
   const on=Q0.zone==='tank';
   if(!on){g.setAttribute('display','none');g.innerHTML='';return}
@@ -4112,8 +4097,8 @@ function q0TankPaint(){
   document.querySelectorAll('#q0ridings [data-ed]').forEach(p=>{
     const id=p.dataset.ed,d=p.getAttribute('d'),info=q0TankInfo(id),rec=D[id];
     p.classList.toggle('q0-tank-na',info.kind!=='ok');
-    p.setAttribute('data-tip',q0Esc((info.name?info.name+' · ':'')+q0TankLine(info)));
-    let bb;try{bb=p.getBBox()}catch(_e){return}
+    p.setAttribute('data-tip',(info.name?info.name+' · ':'')+q0TankLine(info));
+    const bb=q0RidingBBox(id,p);if(!bb)return;
     if(!(bb.width>0&&bb.height>0))return;
     const clip='q0tc'+id;
     clips+=`<clipPath id="${clip}"><path d="${d}"/></clipPath>`;
@@ -4150,7 +4135,7 @@ function q0TankPaint(){
 function q0TankMapLabel(id,kind){
   const info=id&&q0TankInfo(id),p=id&&q0RidingPath(id);
   if(!info||info.kind!=='ok'||!p)return '';
-  let bb;try{bb=p.getBBox()}catch(_e){return ''}
+  const bb=q0RidingBBox(id,p);if(!bb)return '';
   const inv=1/Math.max(Q0.scale,1e-9),cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;
   const pct=q0TankParts(info.ratio).pct+'%',fill=q0TankPctFill(info.ratio,true);
   const attr=kind==='hov'?'data-tank-hov-pct':'data-tank-sel-pct';
@@ -4206,7 +4191,7 @@ function q0RidingLayer(){
     const ok=rec&&rec.per1k!=null&&rec.bin!=null;
     const tip=rec?(rec.name+(ok?' · '+rec.per1k+' per 1,000':' · no data')):'';
     const nc=q0NeedColor(id);
-    return `<path class="q0-rd ${ok?'q0-dem':'q0-dem-na'} ${nc?'q0-need':'q0-need-na'}" style="${ok?`--dc:${q0DemColor(rec.per1k)};`:''}${nc?`--nc:${nc}`:''}" data-ed="${id}" data-tip="${q0Esc(tip)}" d="${q0Path(f.geometry)}"/>`;
+    return `<path class="q0-rd ${ok?'q0-dem':'q0-dem-na'} ${nc?'q0-need':'q0-need-na'}" tabindex="0" style="${ok?`--dc:${q0DemColor(rec.per1k)};`:''}${nc?`--nc:${nc}`:''}" data-ed="${id}" data-tip="${q0Esc(tip)}" d="${q0Path(f.geometry)}"/>`;
   }).join('')+`</g>`;
 }
 /* Overlays drawn above all area/outline layers but below sites + donor balls:
@@ -4361,6 +4346,7 @@ function q0SyncZone(){
   const leg=$('q0povleg');
   if(leg){if(Q0.zone==='uber')leg.hidden=true;else{leg.innerHTML=Q0.zone==='demand'?q0DemandLegend():Q0.zone==='need'||Q0.zone==='needtilt'?q0NeedLegend():Q0.zone==='tank'?q0TankLegend():Q0.zone==='bivar'?q0BivarLegend():Q0.zone==='imbal'?q0ImbalLegend():Q0.zone==='imbal2'?q0Imbal2Legend():Q0.zone==='prism'?q0PrismLegend():Q0.zone==='delivery'?q0DeliveryLegend():q0PovertyLegend();leg.hidden=false;leg.classList.add('dark')}}
   if(!q0IsRd())q0RidingHide();
+  if(Q0.zone!=='uber')q0UHoldStop();
   q0NeedPaint();
   q0TankPaint();
   q0BivarPaint();
@@ -4403,11 +4389,19 @@ function q0DeliveryLegend(){
     stops:[[0,'rgba(46,125,50,.10)'],[1,'rgba(46,125,50,.65)']],ticks:['fewer programs nearby','more'],
     sw:[{style:'background:rgba(46,125,50,.15);border:1.5px solid #66bb6a',label:'outline = approx. reach of '+q0DelivSites().length+' offices (randomised guess)'}]});
 }
-function q0UberLegend(){
-  return q0LegCard({title:'Pickup expires in',unit:'sample requests',
-    sw:[{style:'background:#d32f2f;border-radius:50%',label:'under 2 h'},{style:'background:#f29900;border-radius:50%',label:'under 6 h'},{style:'background:#2e7d32;border-radius:50%',label:'later'}]});
-}
 function q0Show(el,on){if(!el)return;el.style.removeProperty('display');if(on)el.removeAttribute('display');else el.setAttribute('display','none')}
+function q0ScalePts(root,inv){
+  if(!root||root.dataset.inv===inv)return;
+  root.dataset.inv=inv;
+  root.querySelectorAll('[data-q0pt]').forEach(el=>el.setAttribute('transform',el.getAttribute('data-base')+' scale('+inv+')'));
+}
+function q0ScaleVisiblePts(){
+  if(!(Q0.scale>0))return;
+  const inv=(1/Q0.scale).toFixed(5);
+  document.querySelectorAll('#q0pts > g').forEach(g=>{if(g.getAttribute('display')!=='none')q0ScalePts(g,inv)});
+  const dl=$('q0donorlayer');if(dl&&dl.getAttribute('display')!=='none')q0ScalePts(dl,inv);
+  if(Q0.zone==='uber'){q0ScalePts($('q0upins'),inv);const ur=$('q0uroute');if(ur){delete ur.dataset.inv;q0ScalePts(ur,inv)}}
+}
 function q0ApplyLayers(){
   const svg=$('q0map'),uber=Q0.zone==='uber',deliv=Q0.zone==='delivery',dots=Q0.deliv==='dots';
   if(svg){
@@ -4420,6 +4414,7 @@ function q0ApplyLayers(){
     const _g=Q0.zone==='poverty'?'census':(Q0.zone==='demand'||Q0.zone==='need'||Q0.zone==='tank'||Q0.zone==='bivar'||Q0.zone==='imbal'||Q0.zone==='imbal2'||Q0.zone==='prism'||Q0.zone==='needtilt')?'ridings':null;
     q0Show($('q0zone-census'),_g==='census');
     q0Show($('q0zone-ridings'),_g==='ridings');
+    q0ScaleVisiblePts();
   }
   if(Q0.focus&&!q0FocusOk(Q0.focus))q0SetFocus(null);
   if(!q0DonorsOn()&&q0BallActive)q0BallLeave(q0BallActive);
@@ -4646,19 +4641,26 @@ function q0UMaybeWelcome(){
 }
 // next-step buttons are held (greyed, with a 0.5 s-step countdown) for 1.5 s after they appear
 const Q0U_HOLD=['arrived','picked','complete'],Q0U_HOLD_MS=1500;
+let q0UHoldTimer=null;
+function q0UHoldStop(){if(q0UHoldTimer){clearInterval(q0UHoldTimer);q0UHoldTimer=null}}
 function q0UHoldApply(){
+  if(state.top!=='map'||Q0.zone!=='uber'){q0UHoldStop();return}
   const m=$('q0umodal'),pan=$('q0upanel');
   const root=m&&!m.hidden?m:pan&&!pan.hidden?pan:null;
   const b=root&&[...root.querySelectorAll('[data-uact]')].find(_b=>Q0U_HOLD.includes(_b.dataset.uact));
-  if(!b){if(!Q0U.active)Q0U.holdAct=null;return}
+  if(!b){if(!Q0U.active)Q0U.holdAct=null;q0UHoldStop();return}
   const act=b.dataset.uact;
   if(act!==Q0U.holdAct){Q0U.holdAct=act;Q0U.holdUntil=Q0U.skipHold?0:Date.now()+Q0U_HOLD_MS;Q0U.skipHold=false}
   if(!b.dataset.label)b.dataset.label=b.textContent;
   const left=Math.ceil((Q0U.holdUntil-Date.now())/500)/2;
-  if(left>0){b.disabled=true;b.classList.add('held');b.textContent=b.dataset.label+' ('+left.toFixed(1)+')'}
-  else if(b.disabled){b.disabled=false;b.classList.remove('held');b.textContent=b.dataset.label}
+  if(left>0){
+    b.disabled=true;b.classList.add('held');b.textContent=b.dataset.label+' ('+left.toFixed(1)+')';
+    if(!q0UHoldTimer)q0UHoldTimer=setInterval(q0UHoldApply,100);
+  }else{
+    if(b.disabled){b.disabled=false;b.classList.remove('held');b.textContent=b.dataset.label}
+    q0UHoldStop();
+  }
 }
-setInterval(()=>{if(Q0.zone==='uber')q0UHoldApply()},100);
 function q0UHeld(act){return Q0U_HOLD.includes(act)&&act===Q0U.holdAct&&Date.now()<Q0U.holdUntil}
 function q0UAct(act){
   if(q0UHeld(act))return;
@@ -4721,7 +4723,7 @@ function q0Sources(){
   const donors=q0Donors().map(_d=>({t:_d.name,u:_d.url}));
   const _c=q0Counts(),_n=(_c.food_bank||0)+(_c.meal_program||0)+(_c.food_delivery||0)+(_c.other_food_program||0);
   return [
-    {name:'Food program locations (food banks, meal programs, delivery, other)',what:'Q0 site dots; compiled list of '+_n.toLocaleString('en-CA')+' sites ('+_c.food_bank+' food bank, '+_c.meal_program+' meal, '+_c.food_delivery+' delivery, '+_c.other_food_program+' other). Not shown: 22 York Region housing co-op pantries stocked by the Food Bank of York Region (residents only, not open to the public)',links:[
+    {name:'Food program locations (food banks, meal programs, delivery, other)',what:'Ontario map site dots; compiled list of '+_n.toLocaleString('en-CA')+' sites ('+_c.food_bank+' food bank, '+_c.meal_program+' meal, '+_c.food_delivery+' delivery, '+_c.other_food_program+' other). Not shown: 22 York Region housing co-op pantries stocked by the Food Bank of York Region (residents only, not open to the public)',links:[
       {t:'Toronto Open Data',u:'https://open.toronto.ca/'},{t:'211 Central (2020)',u:'https://211central.ca/'},{t:'Feed Ontario members',u:'https://feedontario.ca/'},
       {t:'York Region Food Network',u:'https://www.yrfn.ca/'},{t:'Daily Bread',u:'https://www.dailybread.ca/'},{t:'OpenStreetMap',u:'https://www.openstreetmap.org/copyright'},
       {t:'Peel Open Data',u:'https://data.peelregion.ca/'},{t:'Niagara Open Data',u:'https://niagaraopendata.ca/'},{t:'Ottawa Open Data',u:'https://open.ottawa.ca/'},
@@ -4876,12 +4878,16 @@ function q0Apply(scaleChanged){
   let g=$('q0cam'); if(!g)return;
   g.setAttribute('transform',`translate(${Q0.tx} ${Q0.ty}) scale(${Q0.scale})`);
   if(q0PzOn())q0PrismPlace(scaleChanged);
-  if(scaleChanged!==false){
-    let inv=(1/Q0.scale).toFixed(5);
-    $('q0map').querySelectorAll('[data-q0pt]').forEach(el=>el.setAttribute('transform',el.getAttribute('data-base')+' scale('+inv+')'));
-  }
+  if(scaleChanged!==false)q0ScaleVisiblePts();
   q0SyncApprox();
-  if(scaleChanged!==false){q0RidingLiftPos(false);q0TankPaint()}
+  if(scaleChanged!==false){
+    q0RidingLiftPos(false);
+    if(Q0.zone==='tank'){
+      q0TankSelLabel();
+      clearTimeout(q0TankTimer);
+      q0TankTimer=setTimeout(()=>{q0TankTimer=null;if(state.top==='map'&&Q0.zone==='tank')q0TankPaint()},80);
+    }
+  }
   q0DonorPanelPos();
   q0UpdateTiles();
   if(Q0.ready)q0SaveSoon();
@@ -5016,7 +5022,8 @@ function q0Draw(){
   const programLayers=Q0_TYPES.filter(t=>t.kind==='program').map(t=>q0LayerGroup(t.id,byType[t.id]||[])).join('');
   const tilesKeep=$('q0tiles');
   if(tilesKeep&&tilesKeep.parentNode)tilesKeep.parentNode.removeChild(tilesKeep);
-  svg.innerHTML=`<g id="q0cam"><g id="q0tiles" pointer-events="none"></g><g id="q0zone-census">${csds}${nhs}${cds}${gta}${city}</g><g id="q0zone-ridings"><g id="q0tanks" pointer-events="none"></g>${q0RidingLayer()}${q0RidingTopLayer()}<g id="q0tanksel" pointer-events="none"></g></g>${q0DeliveryLayer()}${q0ULayer()}<g id="q0pts">${programLayers}</g>${q0DonorLayer()}</g><text x="${w-10}" y="18" text-anchor="end" font-size="11" fill="#53657e" pointer-events="none">N ↑</text>`;
+  q0TankBBox.clear();
+  svg.innerHTML=`<g id="q0cam"><g id="q0tiles" pointer-events="none"></g><g id="q0zone-census">${csds}${nhs}${cds}${gta}${city}</g><g id="q0zone-ridings"><g id="q0tanks" pointer-events="none"></g>${q0RidingLayer()}${q0RidingTopLayer()}<g id="q0tanksel" pointer-events="none"></g></g>${q0DeliveryLayer()}${q0ULayer()}<g id="q0pts">${programLayers}</g>${q0DonorLayer()}</g><text id="q0north" x="${w-10}" y="18" text-anchor="end" font-size="11" fill="#53657e" pointer-events="none">N ↑</text>`;
   if(tilesKeep){const stub=$('q0tiles'),cam=$('q0cam');if(stub&&cam)cam.replaceChild(tilesKeep,stub)}
   if(keep && prevW){
     let cx=prevW/2,cy=prevH/2,wx=(cx-prevTx)/prevScale,wy=(cy-prevTy)/prevScale;
@@ -5036,12 +5043,45 @@ function q0Draw(){
   q0BindDonors();
   q0ForceRiding();
 }
+let q0DocBound=false,q0ResizeObs=null;
+function q0Resize(){
+  let svg=$('q0map'),stage=$('q0stage');
+  if(!svg||!stage)return;
+  if(!Q0.ready||!Q0.w||!Q0.h||!$('q0cam'))return q0Draw();
+  let w=stage.clientWidth,h=stage.clientHeight;
+  if(w<40||h<40)return;
+  if(w===Q0.w&&h===Q0.h)return;
+  let prevW=Q0.w,prevH=Q0.h,prevScale=Q0.scale,prevTx=Q0.tx,prevTy=Q0.ty;
+  let cx=prevW/2,cy=prevH/2,wx=(cx-prevTx)/prevScale,wy=(cy-prevTy)/prevScale;
+  Q0.w=w;Q0.h=h;
+  Q0.scale=prevScale*Math.min(w/prevW,h/prevH);
+  Q0.tx=w/2-Q0.scale*wx;
+  Q0.ty=h/2-Q0.scale*wy;
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  svg.setAttribute('width',w);
+  svg.setAttribute('height',h);
+  const n=$('q0north');if(n)n.setAttribute('x',w-10);
+  q0Apply();
+  if(Q0.zone==='uber')q0USync();
+}
 function bindQ0Map(){
   let svg=$('q0map'), stage=$('q0stage');
   if(!svg||!stage)return;
   q0Draw();
   if(q0UrlParams.get('q0menu')==='1')q0Menu(true);
   if(q0UrlParams.get('q0src')==='1')q0SrcOpen(true);
+  if(!q0DocBound){
+    q0DocBound=true;
+    document.addEventListener('keydown',e=>{if(state.top!=='map')return;if(e.key==='Escape'){q0HoverCollapse();q0SetFocus(null);q0Menu(false);q0SrcOpen(false)}});
+    document.addEventListener('click',e=>{
+      if(state.top!=='map')return;
+      const t=e.target;if(!t.closest)return;
+      if(t.closest('#q0gearbtn')){const m=$('q0gearmenu');q0Menu(m&&m.hidden);return}
+      const mb=t.closest('[data-menu]');if(mb){q0MenuAct(mb.dataset.menu);return}
+      if(!t.closest('#q0gear'))q0Menu(false);
+      const src=$('q0src');if(src&&!src.hidden&&(t.closest('[data-srcclose]')||!t.closest('.q0-srccard')))q0SrcOpen(false);
+    },true);
+  }
   if(stage._q0bound)return;
   stage._q0bound=true;
   let start=null,moved=false;
@@ -5071,14 +5111,13 @@ function bindQ0Map(){
   stage.addEventListener('click',e=>{const _f=e.target.closest&&e.target.closest('#q0povleg [data-pzflip]');if(_f){e.stopPropagation();q0PzSetFlip(_f.dataset.pzflip==='1');return}const _b=e.target.closest&&e.target.closest('#q0povleg [data-im2pal]');if(!_b)return;e.stopPropagation();q0Im2Set(_b.dataset.im2pal)});
   stage.addEventListener('click',e=>{const _b=e.target.closest&&e.target.closest('#q0delivsw [data-deliv]');if(!_b)return;e.stopPropagation();Q0.deliv=_b.dataset.deliv==='dots'?'dots':'reach';q0Save();q0SyncDelivery()});
   svg.addEventListener('click',e=>{if(suppressMapClick)return;if(Q0.zone==='uber'){const _h=document.elementFromPoint(e.clientX,e.clientY),_p=_h&&_h.closest?_h.closest('.q0-upin'):null;if(!Q0U.active){Q0U.sel=_p?_p.dataset.ureq:null;Q0U.near=[];q0UHoverHide();q0USync()}return}const [mx,my]=toMap(e),_ball=q0BallHit(mx,my);/* balls sit above everything: a ball click is never a riding/empty click */if(_ball){const _id=_ball.dataset.donor,_f=Q0.focus;q0SetFocus(_f&&_f.kind==='donor'&&_f.id===_id?null:{kind:'donor',id:_id});q0BallPointer(mx,my);return}const _r=q0IsRd()&&e.target.closest?e.target.closest('#q0zone-ridings #q0ridings [data-ed]'):null;if(_r){q0SetFocus({kind:'riding',id:_r.dataset.ed});return}if(!(e.target.closest&&e.target.closest('#q0pts')))q0SetFocus(null)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){q0HoverCollapse();q0SetFocus(null);q0Menu(false);q0SrcOpen(false)}});
-  document.addEventListener('click',e=>{
-    const t=e.target;if(!t.closest)return;
-    if(t.closest('#q0gearbtn')){const m=$('q0gearmenu');q0Menu(m&&m.hidden);return}
-    const mb=t.closest('[data-menu]');if(mb){q0MenuAct(mb.dataset.menu);return}
-    if(!t.closest('#q0gear'))q0Menu(false);
-    const src=$('q0src');if(src&&!src.hidden&&(t.closest('[data-srcclose]')||!t.closest('.q0-srccard')))q0SrcOpen(false);
-  },true);
+  svg.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    const rd=q0IsRd()&&e.target.closest?e.target.closest('#q0ridings [data-ed]'):null;
+    if(rd){e.preventDefault();q0SetFocus({kind:'riding',id:rd.dataset.ed});return}
+    const dn=e.target.closest?e.target.closest('.q0-donor'):null;
+    if(dn&&q0DonorsOn()){e.preventDefault();const id=dn.dataset.donor,f=Q0.focus;q0SetFocus(f&&f.kind==='donor'&&f.id===id?null:{kind:'donor',id})}
+  });
   stage.addEventListener('click',e=>{
     const info=e.target.closest&&e.target.closest('.q0-tankinfo');
     const btn=e.target.closest&&e.target.closest('.q0-tanki');
@@ -5098,7 +5137,6 @@ function bindQ0Map(){
     let r=svg.getBoundingClientRect();
     let sx=(e.clientX-r.left)*(Q0.w/r.width), sy=(e.clientY-r.top)*(Q0.h/r.height);
     let f=e.deltaY>0?1/1.18:1.18;
-    if(e.deltaMode===1)f=e.deltaY>0?1/1.18:1.18;
     q0ZoomAt(sx,sy,f);
   },{passive:false});
   $('q0in').onclick=()=>q0ZoomAt(Q0.w/2,Q0.h/2,1.3);
@@ -5122,7 +5160,9 @@ function bindQ0Map(){
       q0SyncLayers();
     }
   });
-  new ResizeObserver(()=>{if($('q0map'))q0Draw()}).observe(stage);
+  if(q0ResizeObs)q0ResizeObs.disconnect();
+  q0ResizeObs=new ResizeObserver(()=>{if($('q0map'))q0Resize()});
+  q0ResizeObs.observe(stage);
 }
 window.q0FitTo=q0FitTo;
 
@@ -5162,6 +5202,7 @@ function readViewParams(){
     state.top="retail";state.rr="c1";
   }
 }
+function safeReplaceState(url){try{history.replaceState(null,"",url)}catch(_e){}}
 function writeViewParams(){
   const u=new URL(location.href);
   u.searchParams.set("view",state.top);
@@ -5173,28 +5214,11 @@ function writeViewParams(){
   else if((state.rr||"c1")!==(u.hash||"").replace(/^#/,"")) u.hash=state.rr||"c1";
   const next=u.pathname+u.search+u.hash;
   const cur=location.pathname+location.search+location.hash;
-  if(next!==cur) history.replaceState(null,"",next);
+  if(next!==cur) safeReplaceState(next);
 }
 function setTitle(){
   const t=TOP_VIEWS.find(x=>x.id===state.top);
-  document.title="Food Rescue";
-}
-function closeIntro(){const p=$("intro-pop");if(p)p.hidden=true;document.querySelectorAll(".tab-i").forEach(b=>b.setAttribute("aria-expanded","false"))}
-function toggleIntro(btn){
-  const pop=$("intro-pop");
-  if(!pop||!btn)return;
-  const open=pop.hidden||pop.dataset.for!==btn.dataset.for;
-  closeIntro();
-  if(!open)return;
-  const view=TOP_VIEWS.find(x=>x.id===btn.dataset.for);
-  if(!view||!view.intro)return;
-  pop.textContent=view.intro;
-  pop.dataset.for=view.id;
-  pop.hidden=false;
-  btn.setAttribute("aria-expanded","true");
-}
-function infoBtn(viewId){
-  return `<button type="button" class="tab-i" data-intro="${viewId}" data-for="${viewId}" aria-label="About this section" aria-expanded="false" title="About this section">i</button>`;
+  document.title=t?`${t.long} · Food Rescue`:"Food Rescue";
 }
 function renderChrome(){
   const top=state.top||"map";
@@ -5208,7 +5232,6 @@ function renderChrome(){
     return `<button type="button" class="toptab${on?" active":""}" data-top="${v.id}" ${on?"aria-current=\"page\"":""}>${esc(label)}</button>`;
   }).join("");
   const sub=$("subnav");
-  closeIntro();
   if(top==="map"){
     sub.hidden=true;
     sub.className="subbar";
@@ -5253,13 +5276,15 @@ window.rrOnRoute=function(current){
 };
 function rrPark(){
   if(window.App){App._rrActive=false;if(App.tip)App.tip.hide()}
+  const v=$("view");
+  if(v)v.replaceChildren();
   const box=$("rr");
   if(box)box.hidden=true;
   /* Drop the retail hash without firing hashchange (replaceState). */
   if(location.hash){
     const u=new URL(location.href);
     u.hash="";
-    history.replaceState(null,"",u.pathname+u.search);
+    safeReplaceState(u.pathname+u.search);
   }
 }
 function rrShow(){
@@ -5269,11 +5294,11 @@ function rrShow(){
   App._rrActive=true;
   const want=state.rr||"c1";
   const cur=(location.hash||"").slice(1).toLowerCase();
-  if(cur!==want) history.replaceState(null,"",location.pathname+location.search+"#"+want);
+  if(cur!==want) safeReplaceState(location.pathname+location.search+"#"+want);
   App.rrRoute();
 }
 function navigateTop(id){
-  if(id===state.top){closeIntro();return}
+  if(id===state.top)return;
   window.scrollTo(0,0);
   if(id==="map"){state.top="map";state.tab=0;render();return}
   if(id==="toronto"){state.top="toronto";if(!(state.tab>=1&&state.tab<=4))state.tab=1;state.q=state.tab-1;state.zoom=1;state.dx=state.dy=0;state.edge=null;render();return}
@@ -5288,12 +5313,16 @@ function navigateRetail(id){
 
 function render(){
   $('tip').style.display='none';
-  let t=stats(),a=siteStats(t);
+  if(state.top!=='map'){
+    if(q0ResizeObs){q0ResizeObs.disconnect();q0ResizeObs=null}
+    clearTimeout(q0TankTimer);q0TankTimer=null;
+    q0UHoldStop();
+  }
   renderChrome();
   if(state.top==='map'){
     rrPark();
     state.tab=0;
-    $('screen').innerHTML=q0(t,a);
+    $('screen').innerHTML=q0();
     if($('prev'))$('prev').disabled=true;
     if($('next'))$('next').disabled=false;
     if($('progress'))$('progress').textContent='T7 / Map';
@@ -5306,6 +5335,7 @@ function render(){
     return;
   }
   rrPark();
+  let t=stats(),a=siteStats(t);
   if(!(state.tab>=1&&state.tab<=4)) state.tab=1;
   state.q=state.tab-1;
   $('screen').innerHTML=`<div class="heading"><div class="eyebrow muted">Question ${state.q+1} of 4</div><h2>${headings[state.q]}</h2><p>${desc[state.q]}</p></div>${metrics(t)}${[()=>q1(t,a),()=>q2(t,a),()=>q3(t,a),()=>q4(t)][state.q]()}`;
@@ -5326,7 +5356,11 @@ function bindMap(){let svg=$('map');if(!svg)return;let start=null,moved=false;sv
 $('cat').innerHTML='<option value="all">All food categories</option>'+D.cats.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');$('day').innerHTML='<option value="all">All 30 days</option>'+Array.from({length:30},(_,i)=>`<option value="2026-10-${String(i+1).padStart(2,'0')}">October ${i+1}</option>`).join('');
 function changed(){state.cat=$('cat').value;state.day=$('day').value;state.edge=null;state.offer=null;state.offerDonor=null;state.candidate=0;render()}
 $('cat').onchange=changed;$('day').onchange=changed;$('reset').onclick=()=>{$('cat').value=$('day').value='all';Object.assign(state,{site:null,cell:null,edge:null,layer:'both',overlay:false,zoom:1,dx:0,dy:0,linkLimit:20,kind:'both',refmap:true,offerDonor:null});changed()};$('prev').onclick=()=>navigateTab(Math.max(1,state.tab-1));$('next').onclick=()=>navigateTab(Math.min(4,state.tab+1));
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#intro-pop'))return;const introBtn=e.target.closest&&e.target.closest('[data-intro]');if(introBtn){e.preventDefault();toggleIntro(introBtn);return}if($('intro-pop')&&!$('intro-pop').hidden)closeIntro();if(suppressMapClick&&e.target.closest('#map,#q0map'))return;let t=e.target.closest('button,[data-site],[data-cell],[data-edge],[data-candidate]');if(!t)return;if(t.dataset.top){navigateTop(t.dataset.top);return}if(t.dataset.sub!==undefined){state.top='toronto';navigateTab(+t.dataset.sub);return}if(t.dataset.rr){navigateRetail(t.dataset.rr);return}if(t.dataset.tab!==undefined)navigateTab(+t.dataset.tab);else if(t.dataset.nav!==undefined)navigate(+t.dataset.nav);else if(t.dataset.site){state.site=state.site===t.dataset.site?null:t.dataset.site;state.edge=null;render()}else if(t.dataset.cell!==undefined){state.cell=+t.dataset.cell;render()}else if(t.dataset.edge){state.edge=t.dataset.edge;render()}else if(t.dataset.candidate!==undefined){state.candidate=+t.dataset.candidate;render()}else if(t.id==='plus')zoom(1.3);else if(t.id==='minus')zoom(1/1.3);else if(t.id==='homeMap')resetMap();else if(t.id==='clearCell'){state.cell=null;render()}else if(t.id==='clearNetwork'){state.site=null;state.edge=null;render()}else if(t.dataset.locate){state.site=t.dataset.locate;state.kind='both';navigate(0)}else if(t.id==='goMatches'){state.offerDonor=t.dataset.donor;state.offer=null;state.candidate=0;navigate(3)}else if(t.id==='clearDonor'){state.offerDonor=null;state.offer=null;state.candidate=0;render()}else if(t.id==='goNetwork')navigate(2)});
+document.addEventListener('click',e=>{if(suppressMapClick&&e.target.closest('#map,#q0map'))return;let t=e.target.closest('button,[data-site],[data-cell],[data-edge],[data-candidate]');if(!t)return;if(t.dataset.top){navigateTop(t.dataset.top);return}if(t.dataset.sub!==undefined){state.top='toronto';navigateTab(+t.dataset.sub);return}if(t.dataset.rr){navigateRetail(t.dataset.rr);return}if(t.dataset.tab!==undefined)navigateTab(+t.dataset.tab);else if(t.dataset.nav!==undefined)navigate(+t.dataset.nav);else if(t.dataset.site){state.site=state.site===t.dataset.site?null:t.dataset.site;state.edge=null;render()}else if(t.dataset.cell!==undefined){state.cell=+t.dataset.cell;render()}else if(t.dataset.edge){state.edge=t.dataset.edge;render()}else if(t.dataset.candidate!==undefined){state.candidate=+t.dataset.candidate;render()}else if(t.id==='plus')zoom(1.3);else if(t.id==='minus')zoom(1/1.3);else if(t.id==='homeMap')resetMap();else if(t.id==='clearCell'){state.cell=null;render()}else if(t.id==='clearNetwork'){state.site=null;state.edge=null;render()}else if(t.dataset.locate){state.site=t.dataset.locate;state.kind='both';navigate(0)}else if(t.id==='goMatches'){state.offerDonor=t.dataset.donor;state.offer=null;state.candidate=0;navigate(3)}else if(t.id==='clearDonor'){state.offerDonor=null;state.offer=null;state.candidate=0;render()}else if(t.id==='goNetwork')navigate(2)});
 document.addEventListener('change',e=>{let t=e.target;if(t.id==='kind'){state.kind=t.value;if(state.site&&state.kind!=='both'&&S[state.site].kind!==state.kind)state.site=null;render()}else if(t.id==='refmap'){state.refmap=t.checked;render()}else if(t.id==='layer'){state.layer=t.value;render()}else if(t.id==='overlay'){state.overlay=t.checked;render()}else if(t.id==='linkLimit'){state.linkLimit=+t.value;render()}else if(t.id==='offer'){state.offer=t.value;state.candidate=0;render()}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-site],[data-cell],[data-edge],[data-candidate]')&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-document.addEventListener('pointermove',e=>{if(state.top==='retail')return;let t=e.target.closest('[data-tip]'),tip=$('tip');if(typeof q0BallTipText!=='undefined'&&q0BallTipText&&e.target.closest('#q0map')){tip.textContent=q0BallTipText;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,window.innerWidth-260)+'px';tip.style.top=Math.max(0,e.clientY-34)+'px';return}if(t){tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,window.innerWidth-260)+'px';tip.style.top=Math.max(0,e.clientY-34)+'px'}else tip.style.display='none'});readViewParams();render();
+function showTip(text,x,y){const tip=$('tip');tip.textContent=text;tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight,left=Math.max(8,Math.min(x+12,window.innerWidth-tw-8)),top=y-th-10<8?Math.min(window.innerHeight-th-8,y+16):y-th-10;tip.style.left=left+'px';tip.style.top=Math.max(8,top)+'px'}
+document.addEventListener('pointermove',e=>{if(state.top==='retail')return;let t=e.target.closest('[data-tip]'),tip=$('tip');if(typeof q0BallTipText!=='undefined'&&q0BallTipText&&e.target.closest('#q0map')){showTip(q0BallTipText,e.clientX,e.clientY);return}if(t&&t.dataset.tip)showTip(t.dataset.tip,e.clientX,e.clientY);else tip.style.display='none'});
+document.addEventListener('focusin',e=>{if(state.top==='retail')return;const t=e.target&&e.target.closest?e.target.closest('[data-tip]'):null;if(!t||!t.dataset.tip||!e.target.matches(':focus-visible'))return;const r=t.getBoundingClientRect();showTip(t.dataset.tip,r.left+r.width/2,r.top+Math.min(r.height/2,24))});
+document.addEventListener('focusout',()=>{$('tip').style.display='none'});
+readViewParams();render();
 </script></body></html>

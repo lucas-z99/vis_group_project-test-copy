@@ -262,43 +262,43 @@ DONOR_PALETTE = [
 # from a CSV note row ("over"/"nearly" X lb), used when no numeric total exists.
 DONOR_PLAN = [
     {"source": "Food for Life", "year": "2025", "total": "total_rescued_lb",
-     "mix": "donor_type_pct", "site": "Food For Life"},
+     "mix": "donor_type_pct", "site": "Food For Life", "site_id": "fp41"},
     {"source": "Food Banks Mississauga", "year": "FY2025", "total": "total_distributed_lb",
-     "mix": "donor_type_pct", "site": "Food Banks Mississauga"},
+     "mix": "donor_type_pct", "site": "Food Banks Mississauga", "site_id": "fp359"},
     {"source": "Food Bank of York Region", "year": "2024", "mix": "donor_type_pct",
      "note_total": (2000000, "over 2 million lb donated food collected and delivered (2024 note)"),
      "at": (43.7854, -79.4955, "8201 Keele St, Concord (fbyr.ca; street-level geocode)")},
     {"source": "Cambridge Food Bank", "year": "FY2025", "total": "donated_lb",
-     "mix": "donor_type_lb", "site": "Cambridge Self-Help Food Bank"},
+     "mix": "donor_type_lb", "site": "Cambridge Self-Help Food Bank", "site_id": "fp209"},
     {"source": "House of Lazarus", "year": "2025-26", "total_year": "2024-25",
-     "total": "total_distributed_lb", "mix": "donor_type_pct", "site": "House Of Lazarus Food Bank"},
+     "total": "total_distributed_lb", "mix": "donor_type_pct", "site": "House Of Lazarus Food Bank", "site_id": "fp220"},
     {"source": "Kawartha Lakes Food Source", "year": "2024", "total": "sum",
-     "mix": "donor_type_lb", "site": "Kawartha Lakes Food Source"},
+     "mix": "donor_type_lb", "site": "Kawartha Lakes Food Source", "site_id": "fp112"},
     {"source": "Ottawa Food Bank", "year": "2024-25", "total": "total_distributed_lb",
-     "mix": ("purchased_lb", "donated_lb"), "site": "Ottawa Food Bank Warehouse"},
+     "mix": ("purchased_lb", "donated_lb"), "site": "Ottawa Food Bank Warehouse", "site_id": "fp226"},
     # totals only
     {"source": "Daily Bread Food Bank", "year": "FY2025", "total": "total_distributed_lb",
      "at": (43.6065, -79.5041, "191 New Toronto St, Etobicoke (Nominatim)")},
     {"source": "Feed the Need in Durham", "year": "FY2025",
      "note_total": (2000000, "distributes over 2 million lb (FY2025 note)"),
-     "site": "Feed the Need in Durham"},
+     "site": "Feed the Need in Durham", "site_id": "fp15"},
     {"source": "Food Bank of Waterloo Region", "year": "2025-26", "total": "total_distributed_lb",
-     "site": "Food Bank of Waterloo Region"},
+     "site": "Food Bank of Waterloo Region", "site_id": "fp107"},
     {"source": "London Food Bank", "year": "2025", "total": "total_received_lb",
-     "site": "London Food Bank"},
+     "site": "London Food Bank", "site_id": "fp114"},
     {"source": "Hamilton Food Share", "year": "2024-25",
      "note_total": (4700000, "over 4.7 million lb donated and purchased (2024-25 note)"),
-     "site": "Hamilton Food Share (hub)"},
+     "site": "Hamilton Food Share (hub)", "site_id": "fp90"},
     {"source": "Partners in Mission Food Bank", "year": "2025", "total": "total_distributed_lb",
-     "site": "Partners in Mission"},
+     "site": "Partners in Mission", "site_id": "fp105"},
     {"source": "Burlington Food Bank", "year": "2023", "total": "total_distributed_lb",
-     "site": "Burlington Food Bank"},
+     "site": "Burlington Food Bank", "site_id": "fp39"},
     {"source": "Stratford House of Blessing", "year": "2025", "total": "donated_lb",
-     "site": "Stratford House of Blessing"},
+     "site": "Stratford House of Blessing", "site_id": "fp174"},
     {"source": "Northumberland County Food 4 All", "year": "2025", "total": "total_distributed_lb",
      "at": (43.9657, -78.1834, "600 William St, Cobourg (Nominatim)")},
     {"source": "The Sharing Place Food Centre", "year": "2024-25", "total": "program_or_source_lb",
-     "total_cat": "food recovered", "site": "The Sharing Place Food Bank"},
+     "total_cat": "food recovered", "site": "The Sharing Place Food Bank", "site_id": "fp130"},
 ]
 
 DONOR_SKIPPED = [
@@ -330,7 +330,7 @@ def load_donors():
     with DONOR_SRC.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     with SRC.open(newline="", encoding="utf-8") as f:
-        sites = {r["name"]: r for r in csv.DictReader(f)}
+        sites = {"fp" + str(r["id"]): r for r in csv.DictReader(f)}
 
     colors = {}
     donors = []
@@ -384,8 +384,13 @@ def load_donors():
             _uses[c] += 1
             p["color"] = c
 
-        if "site" in plan:
-            s = sites[plan["site"]]
+        if "site_id" in plan:
+            s = sites[plan["site_id"]]
+            lat, lon, where = float(s["lat"]), float(s["lon"]), "site: " + plan.get("site", s["name"])
+        elif "site" in plan:
+            s = next((v for v in sites.values() if v["name"] == plan["site"]), None)
+            if s is None:
+                raise SystemExit("site not found: %s" % plan["site"])
             lat, lon, where = float(s["lat"]), float(s["lon"]), "site: " + plan["site"]
         else:
             lat, lon, where = plan["at"]
@@ -447,15 +452,6 @@ INC_COLS = [("no_incm", "No income"), ("scl_sss", "Social assistance"), ("disblt
             ("stdnt_l", "Student loans"), ("other", "Other")]
 
 
-def _top_shares(row, cols, n=3):
-    _vals = [(lab, _num(row.get(col)) or 0) for col, lab in cols]
-    _tot = sum(v for _, v in _vals)
-    if not _tot:
-        return []
-    _vals.sort(key=lambda x: -x[1])
-    return [{"label": lab, "pct": round(100.0 * v / _tot, 1)} for lab, v in _vals[:n] if v > 0]
-
-
 def _all_shares(row, cols):
     """Every category's share (same order as cols), for the compare-on-hover deltas."""
     _vals = [_num(row.get(col)) or 0 for col, _ in cols]
@@ -502,8 +498,6 @@ def load_demand():
             "per1k": per1k,
             "bin": bin_,
             "spark": spark,
-            "hh": _top_shares(prof, HH_COLS) if prof and has else [],
-            "inc": _top_shares(prof, INC_COLS) if prof and has else [],
             "hhA": _all_shares(prof, HH_COLS) if prof and has else [],
             "incA": _all_shares(prof, INC_COLS) if prof and has else [],
         }
@@ -563,7 +557,6 @@ UBER_BY_TYPE = {
 
 
 def _km(a, b):
-    import math
     _la1, _lo1, _la2, _lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
     _h = math.sin((_la2 - _la1) / 2) ** 2 + math.cos(_la1) * math.cos(_la2) * math.sin((_lo2 - _lo1) / 2) ** 2
     return 6371.0 * 2 * math.asin(math.sqrt(_h))
@@ -744,27 +737,28 @@ def load_est_demand(demand):
 
     agg = defaultdict(lambda: {"pop": 0, "pp": 0, "cov": 0, "est": 0.0, "est40": 0.0, "lim": 0.0, "lico": 0.0, "lico_pp": 0})
     n_ct = n_csd = 0
-    for r in csv.DictReader(EST_XW_SRC.open(newline="", encoding="utf-8")):
-        ed = int(r["ED_ID"])
-        pop, pp = int(r["pop"]), int(r["pop_priv_hh"])
-        u = units.get(("CT", r["ctuid"])) if r["ctuid"] else None
-        if u and u["ok"]:
-            n_ct += pp
-        else:
-            u = units.get(("CSD", r["csduid"]))
+    with EST_XW_SRC.open(newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            ed = int(r["ED_ID"])
+            pop, pp = int(r["pop"]), int(r["pop_priv_hh"])
+            u = units.get(("CT", r["ctuid"])) if r["ctuid"] else None
             if u and u["ok"]:
-                n_csd += pp
-        a = agg[ed]
-        a["pop"] += pop
-        a["pp"] += pp
-        if u and u["ok"]:
-            a["cov"] += pp
-            a["est"] += pp * u["deep"]
-            a["est40"] += pp * u["deep40"]
-            a["lim"] += pp * u["lim"]
-            if u["lico"] is not None:
-                a["lico"] += pp * u["lico"]
-                a["lico_pp"] += pp
+                n_ct += pp
+            else:
+                u = units.get(("CSD", r["csduid"]))
+                if u and u["ok"]:
+                    n_csd += pp
+            a = agg[ed]
+            a["pop"] += pop
+            a["pp"] += pp
+            if u and u["ok"]:
+                a["cov"] += pp
+                a["est"] += pp * u["deep"]
+                a["est40"] += pp * u["deep40"]
+                a["lim"] += pp * u["lim"]
+                if u["lico"] is not None:
+                    a["lico"] += pp * u["lico"]
+                    a["lico_pp"] += pp
 
     out, _val = {}, {}
     for ed, a in sorted(agg.items()):
@@ -828,6 +822,14 @@ def load_est_demand(demand):
 def main():
     with SRC.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
+
+    all_ids = {"fp" + str(r["id"]) for r in rows}
+    bad_overrides = sorted(k for k in TYPE_OVERRIDES if k not in all_ids)
+    bad_drops = sorted(k for k in SITE_DROPS if k not in all_ids)
+    if bad_overrides or bad_drops:
+        raise SystemExit(
+            f"Unknown site IDs in food_programs.csv: overrides={bad_overrides}, drops={bad_drops}"
+        )
 
     sites = []
     skipped = []

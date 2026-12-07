@@ -15,17 +15,16 @@ Writes:
   ontario_ct_csd_income_census2021.csv  one row per Ontario census tract (CT) and census subdivision (CSD)
   est_da_crosswalk_ridings.csv          dissemination-area population summed by (CT, CSD, riding): DA centroid -> CT / CSD / riding
 """
+import argparse
 import csv
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 
-from shapely.geometry import shape
-from shapely.strtree import STRtree
-
 HERE = Path(__file__).resolve().parent
-RAW = Path("/workspace/food_rescue/poverty/raw")
-RIDINGS = Path("/workspace/food_rescue/demand/ontario_ridings_boundaries.geojson")
+DEFAULT_RAW = Path(os.environ.get("FOOD_RESCUE_RAW_DIR", "/workspace/food_rescue/poverty/raw"))
+DEFAULT_RIDINGS = Path(os.environ.get("FOOD_RESCUE_RIDINGS", "/workspace/food_rescue/demand/ontario_ridings_boundaries.geojson"))
 OUT_INC = HERE / "ontario_ct_csd_income_census2021.csv"
 OUT_XW = HERE / "est_da_crosswalk_ridings.csv"
 
@@ -42,10 +41,11 @@ BIN_COLS = ["at_lt%d" % (ub // 1000) if ub else "at_ge150" for _, ub in BINS]
 
 def profile_rows(path, level):
     by = defaultdict(dict)
-    for r in csv.DictReader(path.open(newline="", encoding="utf-8")):
-        if r["PROV_TERR"] != "35":
-            continue
-        by[r["ALT_GEO_CODE"]][int(r["CHARACTERISTIC"])] = r["OBS_VALUE"]
+    with path.open(newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["PROV_TERR"] != "35":
+                continue
+            by[r["ALT_GEO_CODE"]][int(r["CHARACTERISTIC"])] = r["OBS_VALUE"]
     out = []
     for code, v in sorted(by.items()):
         row = {"level": level, "code": code}
@@ -58,8 +58,24 @@ def profile_rows(path, level):
     return out
 
 
+def parse_args():
+    ap = argparse.ArgumentParser(description="Build Census 2021 income and DA->riding crosswalk CSVs.")
+    ap.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW, help="Directory with raw StatCan profile CSVs and geo/ boundaries")
+    ap.add_argument("--ridings", type=Path, default=DEFAULT_RIDINGS, help="Path to Ontario ridings GeoJSON")
+    return ap.parse_args()
+
+
 def main():
-    rows = profile_rows(RAW / "census2021_profile_ct_canada_sel.csv", "CT") + profile_rows(RAW / "census2021_profile_csd_canada_sel.csv", "CSD")
+    args = parse_args()
+    raw, ridings = args.raw_dir, args.ridings
+    missing = [p for p in (raw, ridings) if not p.exists()]
+    if missing:
+        raise SystemExit("Missing input path(s): " + ", ".join(str(p) for p in missing))
+
+    from shapely.geometry import shape
+    from shapely.strtree import STRtree
+
+    rows = profile_rows(raw / "census2021_profile_ct_canada_sel.csv", "CT") + profile_rows(raw / "census2021_profile_csd_canada_sel.csv", "CSD")
     cols = ["level", "code"] + list(CHARS.values()) + ["hh_at_total"] + BIN_COLS
     with OUT_INC.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
@@ -68,12 +84,12 @@ def main():
     print("wrote", OUT_INC.name, len(rows), "rows")
 
     def load(p, key):
-        fs = json.loads(Path(p).read_text())["features"]
+        fs = json.loads(Path(p).read_text(encoding="utf-8"))["features"]
         return [shape(f["geometry"]) for f in fs], [f["properties"][key] for f in fs]
 
-    ct_g, ct_id = load(RAW / "geo/ct_on_2021.geojson", "CTUID")
-    csd_g, csd_id = load(RAW / "geo/csd_on_2021.geojson", "CSDUID")
-    rd_g, rd_id = load(RIDINGS, "ED_ID")
+    ct_g, ct_id = load(raw / "geo/ct_on_2021.geojson", "CTUID")
+    csd_g, csd_id = load(raw / "geo/csd_on_2021.geojson", "CSDUID")
+    rd_g, rd_id = load(ridings, "ED_ID")
     rd_g = [g.buffer(0) for g in rd_g]
     trees = {n: (STRtree(g), g, i) for n, g, i in (("ct", ct_g, ct_id), ("csd", csd_g, csd_id), ("rd", rd_g, rd_id))}
 
@@ -84,12 +100,13 @@ def main():
         return ids[tree.nearest(pt)] if nearest else ""
 
     pop = defaultdict(dict)
-    for r in csv.DictReader((RAW / "census2021_profile_da_canada_pop.csv").open(newline="", encoding="utf-8")):
-        if r["PROV_TERR"] == "35":
-            pop[r["ALT_GEO_CODE"]][int(r["CHARACTERISTIC"])] = r["OBS_VALUE"]
+    with (raw / "census2021_profile_da_canada_pop.csv").open(newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["PROV_TERR"] == "35":
+                pop[r["ALT_GEO_CODE"]][int(r["CHARACTERISTIC"])] = r["OBS_VALUE"]
     agg = defaultdict(lambda: [0, 0, 0])
     n_near = 0
-    for f in json.loads((RAW / "geo/da_on_2021.geojson").read_text())["features"]:
+    for f in json.loads((raw / "geo/da_on_2021.geojson").read_text(encoding="utf-8"))["features"]:
         da = f["properties"]["DAUID"]
         pt = shape(f["geometry"]).representative_point()
         ed = locate("rd", pt)

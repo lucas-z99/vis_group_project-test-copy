@@ -15,6 +15,8 @@ Income figures are for 2020 and were boosted by pandemic benefits (CERB). This i
 ## Classing
 Shared 5-class quantiles of all drawn units with a published LIM-AT rate (158 neighbourhoods + 477 CSDs). Raw quintiles were 7.6, 10.26, 12.5, 16.62; breaks are rounded to 0.5: <7.5, 7.5–10.5, 10.5–12.5, 12.5–16.5, ≥16.5%. The lowest fill is a slightly darker ColorBrewer Purples than the default lightest swatch, so low-poverty areas do not read as missing data.
 
+*(UI update: `v2.html` now renders the `Low income` view using a continuous ColorBrewer Blues ramp from 5% to 20%+ so it stays distinct from the purple `Food bank` riding layer; `ours_data.js` still retains the 5-class quantile metadata.)*
+
 CSDs with suppressed or unpublished LIM-AT (typically small reserves and some unorganized areas; 99 of 576) are drawn in a neutral grey “no data” style.
 
 ## Data files

@@ -2050,7 +2050,7 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
         .transition(T).attr("width", (r) => (r.missing ? 70 : Math.max(2, x(r.value))));
       g.select(".bar-val").transition(T).attr("x", (r) => LW + (r.missing ? 70 : x(r.value)) + 8);
       g.select(".bar-val").text((r) => (r.missing ? "not reported" : (r.caveats.some((c) => c.includes("at most")) ? "≤ " : "") + f(r.value)));
-      g.select(".bar-den").text((r) => (r.missing ? r.missing : st.denom === "total" ? `${r.s.o.period_label || r.year} · ${r.s.o.geography}` : r.denText));
+      g.select(".bar-den").text((r) => (r.missing ? r.missing : st.denom === "total" ? `${r.s.o.period_label || st.year} · ${r.s.o.geography}` : r.denText));
       g.select(".bar-cav").text((r) => (r.caveats && r.caveats.length ? "⚠ " + r.caveats.join(" · ") : "")).each(function () { App.fitText(d3.select(this), W - LW - 4); });
       App.hover(g, (r) => {
         if (r.missing) return [App.chainName(r.c), [{ value: "not reported", label: r.missing }], "Shown as a hatched stub so the gap is visible instead of the chain dropping out."];
@@ -2532,12 +2532,8 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
     ],
   };
   App.views.r3 = {
-    id: "R3", short: "Impact", q: "How much CO₂e does the rescued food avoid, and how much depends on the factor?", next: ["#r4", "R4 Decide"],
+    id: "R3", short: "Impact", q: "How much CO₂e does the rescued food avoid, and how much depends on the factor?", next: ["#r5", "R5 Trust"],
     tabs: [{ id: "q1", q: "How sure is the CO₂e figure?", vid: "V5", render: (ctx) => App.co2(ctx) }],
-  };
-  App.views.r4 = {
-    id: "R4", short: "Decide", q: "Which banners should an Ontario food-rescue organization approach first?", next: ["#r5", "R5 Trust"],
-    tabs: [{ id: "q1", q: "Which banners fit our limits?", vid: "V6", render: (ctx) => App.picker(ctx) }],
   };
   App.views.r5 = {
     id: "R5", short: "Trust", q: "What does each organization publish, and how solid is it?", next: ["#course", "Course map"],
