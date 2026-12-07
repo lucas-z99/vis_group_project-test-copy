@@ -28,13 +28,14 @@ body.tab-q0 #screen{display:none}
 .q0-bar button.small{padding:4px 8px;font-size:12px}
 }
 .q0-stage{flex:1;min-height:0;position:relative;background:#d5dfe8;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-svg.q0map{width:100%;height:100%;display:block;background:transparent;touch-action:none;cursor:grab;overflow:hidden}
+svg.q0map{width:100%;height:100%;display:block;background:transparent;touch-action:none;cursor:grab;overflow:hidden;--q0u:1px;--q0d43:4px 3px;--q0d53:5px 3px;--q0d75:7px 5px}
 svg.q0map.dragging{cursor:grabbing}
-.q0-csd{fill:transparent;stroke:#8a8a8a;stroke-width:.45;vector-effect:non-scaling-stroke;cursor:pointer}
-.q0-land{fill:none;stroke:#7a7a7a;stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:none}
-.q0-nh{fill:transparent;stroke:#8a8a8a;stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer}
-.q0-city{fill:none;stroke:#222;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
-.q0-gta{fill:none;stroke:#111;stroke-width:1.8;vector-effect:non-scaling-stroke;pointer-events:none}
+.q0-deliv-rim{stroke:#1b5e20;stroke-width:calc(3.2 * var(--q0u))}
+.q0-csd{fill:transparent;stroke:#8a8a8a;stroke-width:calc(.45 * var(--q0u));cursor:pointer}
+.q0-land{fill:none;stroke:#7a7a7a;stroke-width:calc(.7 * var(--q0u));pointer-events:none}
+.q0-nh{fill:transparent;stroke:#8a8a8a;stroke-width:calc(.5 * var(--q0u));cursor:pointer}
+.q0-city{fill:none;stroke:#222;stroke-width:calc(2 * var(--q0u));pointer-events:none}
+.q0-gta{fill:none;stroke:#111;stroke-width:calc(1.8 * var(--q0u));pointer-events:none}
 .q0-stage.basemap-off{background:#d7e1ea}
 .q0-stage.basemap-off .q0-csd{fill:#ececec;stroke:#9a9a9a}
 .q0-stage.basemap-off .q0-nh{fill:#f4f4f4;stroke:#b3b3b3}
@@ -106,7 +107,7 @@ svg.q0map.over-ball{cursor:pointer}
 .q0-bar .q0-zones label{display:inline-flex;align-items:center;gap:5px;font-size:15px;margin:0;cursor:pointer;font-weight:600}
 .q0-zones input{margin:0}
 .q0-rd{fill:none;stroke:none;pointer-events:none}
-.q0-stage.demand-on .q0-rd{pointer-events:all;stroke:rgba(63,0,125,.35);stroke-width:.5;vector-effect:non-scaling-stroke;fill-opacity:.62}
+.q0-stage.demand-on .q0-rd{pointer-events:all;stroke:rgba(63,0,125,.35);stroke-width:calc(.5 * var(--q0u));fill-opacity:.62}
 .q0-stage.demand-on .q0-rd.q0-dem{fill:var(--dc);fill-opacity:.66}
 .q0-stage.demand-on .q0-rd.q0-dem-na{fill:#9c9c9c;fill-opacity:.55}
 #q0ridings [data-ed]:focus-visible,.q0-donor:focus-visible{outline:2px solid #173b70;outline-offset:1px}
@@ -117,25 +118,25 @@ svg.q0map.over-ball{cursor:pointer}
 .q0-stage.need-on .q0-rd.q0-need-na{fill:#9c9c9c;fill-opacity:.55}
 .q0-stage.need-on.basemap-off .q0-rd{fill-opacity:.9}
 /* In-demand (tilted): same choropleth as In-demand, same camera tilt as Supply vs demand, kept flat. */
-.q0-stage.needtilt-on .q0-rd{pointer-events:all;stroke:#26323a;stroke-opacity:.55;stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.q0-stage.needtilt-on .q0-rd{pointer-events:all;stroke:#26323a;stroke-opacity:.55;stroke-width:calc(.6 * var(--q0u));stroke-linejoin:round}
 .q0-stage.needtilt-on #q0rdhl{stroke:#fff}
 .q0-stage.needtilt-on #q0rdlg{filter:none;will-change:auto}
 .q0-delivsw.q0-needsw button.on{background:#01665e}
 /* Supply vs need (test): riding border = empty tank; fill = clients ÷ est. need */
-.q0-stage.tank-on .q0-rd{pointer-events:all;fill:none;stroke:#2c4a5c;stroke-opacity:.9;stroke-width:1.15;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.q0-stage.tank-on .q0-rd.q0-tank-na{fill:none;stroke:#777;stroke-dasharray:4 3}
+.q0-stage.tank-on .q0-rd{pointer-events:all;fill:none;stroke:#2c4a5c;stroke-opacity:.9;stroke-width:calc(1.15 * var(--q0u));stroke-linejoin:round}
+.q0-stage.tank-on .q0-rd.q0-tank-na{fill:none;stroke:#777;stroke-dasharray:var(--q0d43)}
 #q0zone-census,#q0zone-ridings{pointer-events:auto}
-.q0-stage.tank-on #q0rdhl{fill:none;stroke:#1d2b2b;stroke-width:2.4;stroke-opacity:.9;fill-opacity:0}
+.q0-stage.tank-on #q0rdhl{fill:none;stroke:#1d2b2b;stroke-width:calc(2.4 * var(--q0u));stroke-opacity:.9;fill-opacity:0}
 /* Supply x need (bivariate): same data as the tank; fill = 4x4 class colour, mismatch corners yellow/blue */
-.q0-stage.bivar-on .q0-rd,.q0-stage.imbal-on .q0-rd,.q0-stage.imbal2-on .q0-rd{pointer-events:all;fill:none;stroke:#26323a;stroke-opacity:.5;stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.q0-stage.bivar-on .q0-rd,.q0-stage.imbal-on .q0-rd,.q0-stage.imbal2-on .q0-rd{pointer-events:all;fill:none;stroke:#26323a;stroke-opacity:.5;stroke-width:calc(.6 * var(--q0u));stroke-linejoin:round}
 .q0-stage.bivar-on .q0-rd.q0-bv,.q0-stage.imbal-on .q0-rd.q0-bv,.q0-stage.imbal2-on .q0-rd.q0-bv{fill:var(--bv);fill-opacity:.82}
 .q0-stage.bivar-on.basemap-off .q0-rd.q0-bv,.q0-stage.imbal-on.basemap-off .q0-rd.q0-bv,.q0-stage.imbal2-on.basemap-off .q0-rd.q0-bv{fill-opacity:.94}
-.q0-stage.bivar-on .q0-rd.q0-bv-na,.q0-stage.imbal-on .q0-rd.q0-bv-na,.q0-stage.imbal2-on .q0-rd.q0-bv-na{fill:none;stroke:#777;stroke-opacity:.9;stroke-width:1.15;stroke-dasharray:4 3}
+.q0-stage.bivar-on .q0-rd.q0-bv-na,.q0-stage.imbal-on .q0-rd.q0-bv-na,.q0-stage.imbal2-on .q0-rd.q0-bv-na{fill:none;stroke:#777;stroke-opacity:.9;stroke-width:calc(1.15 * var(--q0u));stroke-dasharray:var(--q0d43)}
 .q0-stage.bivar-on #q0rdhl,.q0-stage.imbal-on #q0rdhl,.q0-stage.imbal2-on #q0rdhl{stroke:#fff}
 /* Shortage 3D (prism): fake extrusion, ratio below the typical riding stands up; tops opaque so nearer prisms hide the ones behind */
-.q0-stage.prism-on .q0-rd{pointer-events:all;fill:none;stroke:#26323a;stroke-opacity:.55;stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.q0-stage.prism-on .q0-rd{pointer-events:all;fill:none;stroke:#26323a;stroke-opacity:.55;stroke-width:calc(.6 * var(--q0u));stroke-linejoin:round}
 .q0-stage.prism-on .q0-rd.q0-bv{fill:var(--bv);fill-opacity:1}
-.q0-stage.prism-on .q0-rd.q0-bv-na{fill:none;stroke:#777;stroke-opacity:.9;stroke-width:1.15;stroke-dasharray:4 3}
+.q0-stage.prism-on .q0-rd.q0-bv-na{fill:none;stroke:#777;stroke-opacity:.9;stroke-width:calc(1.15 * var(--q0u));stroke-dasharray:var(--q0d43)}
 .q0-stage.prism-on #q0rdhl{stroke:#fff}
 .q0-pzw{pointer-events:none;stroke-linejoin:round}
 .q0-stage.prism-on #q0rdlg{filter:none;will-change:auto}
@@ -175,18 +176,18 @@ svg.q0map.over-ball{cursor:pointer}
 .q0-rpanel .q0-rest{margin-top:6px;padding-top:5px;border-top:1px dashed #cfd8d6}
 .q0-rpanel .q0-rest .q0-rnote{display:block;font-size:9.5px;color:#777;margin-top:2px}
 .q0-stage.demand-on .q0-csd,.q0-stage.demand-on .q0-nh{pointer-events:none;stroke-opacity:.35}
-#q0rdhl{fill:var(--lc,#9c9c9c);fill-opacity:.95;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;paint-order:normal;vector-effect:non-scaling-stroke;pointer-events:none}
+#q0rdhl{fill:var(--lc,#9c9c9c);fill-opacity:.95;stroke:#fff;stroke-width:calc(2.2 * var(--q0u));stroke-linejoin:round;paint-order:normal;pointer-events:none}
 #q0rdlg{will-change:transform}
 svg.q0map.dragging #q0rdlg{filter:none}
-#q0rdrim{fill:none;stroke:#1d2b2b;stroke-opacity:.6;stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.q0-stage.demand-on .q0-gta{stroke:rgba(30,40,40,.3);stroke-width:1}
-.q0-stage.demand-on .q0-city{stroke:rgba(30,40,40,.38);stroke-width:1.1}
+#q0rdrim{fill:none;stroke:#1d2b2b;stroke-opacity:.6;stroke-width:calc(4 * var(--q0u));stroke-linejoin:round}
+.q0-stage.demand-on .q0-gta{stroke:rgba(30,40,40,.3);stroke-width:calc(1 * var(--q0u))}
+.q0-stage.demand-on .q0-city{stroke:rgba(30,40,40,.38);stroke-width:calc(1.1 * var(--q0u))}
 .q0-stage.demand-on .q0-land{stroke-opacity:.6}
 .q0-rpanel{position:absolute;left:7px;top:6px;bottom:8px;zoom:1.4;overflow:auto;overscroll-behavior:contain;z-index:5;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:8px;padding:10px 8px 11px 14px;scrollbar-gutter:stable;scrollbar-width:thin;font-size:11px;line-height:1.4;color:var(--ink);width:290px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .q0-rpanel[hidden]{display:none}
 .q0-rclose{float:right;border:0;background:none;font-size:16px;line-height:1;color:#777;cursor:pointer;padding:0 0 0 6px}
-#q0rdhov{fill:none;stroke:#333;stroke-width:1.4;stroke-opacity:.7;vector-effect:non-scaling-stroke;pointer-events:none}
-#q0rdhov.cmp{stroke:#e8890c;stroke-width:2.2;stroke-opacity:1;stroke-dasharray:5 3}
+#q0rdhov{fill:none;stroke:#333;stroke-width:calc(1.4 * var(--q0u));stroke-opacity:.7;pointer-events:none}
+#q0rdhov.cmp{stroke:#e8890c;stroke-width:calc(2.2 * var(--q0u));stroke-opacity:1;stroke-dasharray:var(--q0d53)}
 .q0-rpanel b{display:block;font-size:13.5px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .q0-rpanel .q0-rvs{height:15px;line-height:15px;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.q0-rpanel .q0-rvs span{color:var(--ink);font-weight:700}
 .q0-rpanel .q0-rk{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:4px;margin:8px 0 4px}
@@ -224,7 +225,7 @@ svg.q0map.dragging #q0rdlg{filter:none}
 .q0-upin.sel .q0-uring{stroke-dasharray:none;stroke-width:2.5}
 .q0-uring{display:none;fill:none;stroke:#111;stroke-width:2;stroke-dasharray:3 2}
 .q0-upin.done{opacity:.35;pointer-events:none}
-.q0-uroute{fill:none;stroke:#111;stroke-width:3;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;pointer-events:none}
+.q0-uroute{fill:none;stroke:#111;stroke-width:calc(3 * var(--q0u));stroke-dasharray:var(--q0d75);pointer-events:none}
 .q0-ufloat{position:absolute;z-index:4}
 /* delivery card: top-right under the gear. karma: bottom-left above attribution. mid: bottom centre. */
 .q0-udock{position:absolute;right:8px;top:52px;bottom:auto;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;width:auto;max-width:calc(100% - 40px);height:auto;overflow:visible}
@@ -866,13 +867,9 @@ body.tab-retail main.wrap{display:none!important}
 #rr .src-meta{grid-column: 1; font-size: 11.5px; color: var(--text-muted);}
 #rr .src-n{grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums;}
 #rr footer.clean a{color: var(--text-secondary);}
-</style></head><body><nav class="chrome"><div class="topbar"><div class="topbar-in" id="nav"></div></div><div class="subbar" id="subnav" hidden></div></nav><main class="wrap"><div class="filters"><label>Food category<select id="cat"></select></label><label>Scenario date<select id="day"></select></label><button class="small" id="reset">Reset filters</button><div class="filter-note">October 1–30, 2026 · Hypothetical operations, historical site coordinates. Filters carry across screens.</div></div><div id="screen"></div><div id="map-pane" hidden></div><div class="footer-nav"><button class="small" id="prev">← Previous</button><span class="caption" id="progress"></span><button class="small primary" id="next">Next →</button></div><details class="course tor-disclaimer"><summary>Data sources &amp; limitations</summary><p>Source workbook: Toronto_Food_Rescue_Master_Dataset.xlsx. DineSafe 2023 and 211 Ontario 2020 supply historical coordinates of potential donors and receivers. Site IDs are anonymized; actual participation is not established. FoodGo is a reference for vehicle/time-window structure, not Toronto operations. The workbook also includes 2021 census neighbourhood profiles; they are not used as direct demand or mapped here because neighbourhood boundaries and site-to-neighbourhood joins are absent.</p><p>All kg, availability, capacity, requests, transfers and matching estimates are simulated or derived from the simulation. The spatial reference map uses historical coordinates and a generalized Lake Ontario shoreline (GSHHG/GSHHS intermediate-resolution geography distributed with Basemap). Area names are approximate reference labels, not polygons. The historic/generalized shoreline may not align with individual sites; it is not a street map or municipal boundary. A few sites can overlap the generalized shoreline; this reflects the limited reference geometry, not a conclusion that those locations are offshore. No site locations were moved. Geographical context can be switched off. The external detailed street map requires internet access and does not display the scenario overlay. Sites were selected using historical addresses and approximate coordinate bounds; municipal membership is not independently verified. Grid cells are analytical bins, not neighbourhoods. Unallocated food is not necessarily waste. Candidate matches are independent what-if possibilities, not scheduled or optimized routes or food safety guidance.</p></details><div class="foot">LIS 9721 / CS 9639 · Information Visualization · Standalone T7 · Version 2 · Source workbook unchanged</div></main><div id="rr" hidden><div id="view" class="clean" tabindex="-1"></div><footer class="clean" id="cfoot"></footer></div><div id="tip" class="tooltip"></div><div id="rr-tip" role="tooltip"></div><script src="data.js"></script>
-<script src="geo.js"></script>
-<script src="ours_data.js"></script>
-<script src="geo_ridings.js"></script>
-<script src="retail_rescue_glance/d3.v7.9.0.min.js"></script>
-<script src="retail_rescue_glance/data.js"></script>
-<script>
+</style></head><body><nav class="chrome"><div class="topbar"><div class="topbar-in" id="nav"></div></div><div class="subbar" id="subnav" hidden></div></nav><main class="wrap"><div class="filters"><label>Food category<select id="cat"></select></label><label>Scenario date<select id="day"></select></label><button class="small" id="reset">Reset filters</button><div class="filter-note">October 1–30, 2026 · Hypothetical operations, historical site coordinates. Filters carry across screens.</div></div><div id="screen"></div><div id="map-pane" hidden></div><div class="footer-nav"><button class="small" id="prev">← Previous</button><span class="caption" id="progress"></span><button class="small primary" id="next">Next →</button></div><details class="course tor-disclaimer"><summary>Data sources &amp; limitations</summary><p>Source workbook: Toronto_Food_Rescue_Master_Dataset.xlsx. DineSafe 2023 and 211 Ontario 2020 supply historical coordinates of potential donors and receivers. Site IDs are anonymized; actual participation is not established. FoodGo is a reference for vehicle/time-window structure, not Toronto operations. The workbook also includes 2021 census neighbourhood profiles; they are not used as direct demand or mapped here because neighbourhood boundaries and site-to-neighbourhood joins are absent.</p><p>All kg, availability, capacity, requests, transfers and matching estimates are simulated or derived from the simulation. The spatial reference map uses historical coordinates and a generalized Lake Ontario shoreline (GSHHG/GSHHS intermediate-resolution geography distributed with Basemap). Area names are approximate reference labels, not polygons. The historic/generalized shoreline may not align with individual sites; it is not a street map or municipal boundary. A few sites can overlap the generalized shoreline; this reflects the limited reference geometry, not a conclusion that those locations are offshore. No site locations were moved. Geographical context can be switched off. The external detailed street map requires internet access and does not display the scenario overlay. Sites were selected using historical addresses and approximate coordinate bounds; municipal membership is not independently verified. Grid cells are analytical bins, not neighbourhoods. Unallocated food is not necessarily waste. Candidate matches are independent what-if possibilities, not scheduled or optimized routes or food safety guidance.</p></details><div class="foot">LIS 9721 / CS 9639 · Information Visualization · Standalone T7 · Version 2 · Source workbook unchanged</div></main><div id="rr" hidden><div id="view" class="clean" tabindex="-1"></div><footer class="clean" id="cfoot"></footer></div><div id="tip" class="tooltip"></div><div id="rr-tip" role="tooltip"></div><script>
+window.__initRetailBundle = function () {
+  if (window.__retailInited) return;
 
 /* ---- js/core.js ---- */
 /* Shared helpers: state, colours, formatting, cards, tooltip, legends, table views. */
@@ -3199,13 +3196,13 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
   });
   window.addEventListener("hashchange", () => { if (App._rrActive) route(); });
 })();
-
-
+  window.__retailInited = true;
+};
 </script>
 <script>
-const D = window.APP_DATA;
-const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-CA'), sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0), catName=id=>D.cats.find(c=>c.id===id)?.name||id;
-const sites=[...D.donors.map(x=>({...x,kind:'donor'})),...D.receivers.map(x=>({...x,kind:'receiver'}))], S=Object.fromEntries(sites.map(x=>[x.id,x])), C=Object.fromEntries(D.cats.map(x=>[x.id,x]));
+let D = null;
+const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-CA'), sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0), catName=id=>(D&&D.cats.find(c=>c.id===id)?.name)||id;
+let sites=[], S={}, C={};
 const state={top:'map',rr:'c1',tab:0,q:0,cat:'all',day:'all',site:null,cell:null,edge:null,layer:'both',zoom:1,dx:0,dy:0,overlay:false,offer:null,candidate:0,linkLimit:20,kind:'both',refmap:true,offerDonor:null};
 const names=['Locations','Supply & demand','Transfer network','Feasible matches'];
 const headings=['Where are the potential donors and receivers?','Where do surplus and unmet demand remain?','How does food move between donors and receivers?','Which additional transfers could be feasible?'];
@@ -3221,7 +3218,7 @@ const X=x=>L+(x-xmin)/(xmax-xmin)*(R-L),Y=y=>B-(y-ymin)/(ymax-ymin)*(B-T), pos=s
 const NX=8,NY=6,cw=(R-L)/NX,ch=(B-T)/NY;
 function cellOf(s){let [x,y]=pos(s);return Math.max(0,Math.min(NX-1,Math.floor((x-L)/cw)))+NX*Math.max(0,Math.min(NY-1,Math.floor((y-T)/ch)))}
 function cells(a){let g=Array.from({length:NX*NY},(_,i)=>({i,sur:0,un:0,sites:[]}));for(let s of sites){let c=g[cellOf(s)];c.sites.push(s);c[s.kind==='donor'?'sur':'un']+=a[s.id].left}return g}
-const baselineGrid=cells(siteStats({o:D.offers,r:D.demand})), gridMax=Math.ceil(Math.max(1,...baselineGrid.flatMap(c=>[c.sur,c.un]))/100)*100;
+let baselineGrid=null, gridMax=100;
 function cellName(i){return String.fromCharCode(65+i%NX)+(1+Math.floor(i/NX))}
 const lake=[[-79.59412999256682,43.55],[-79.58778381347656,43.564720153808594],[-79.51139068603516,43.59527587890625],[-79.46778106689453,43.646942138671875],[-79.36250305175781,43.64332580566406],[-79.13777923583984,43.776939392089844],[-79.09249877929688,43.826385498046875],[-79.08,43.82731917659273],[-79.08,43.55],[-79.59412999256682,43.55]];
 function geography(){if(!state.refmap)return '';let labels=[['ETOBICOKE',-79.535,43.715],['NORTH YORK',-79.422,43.795],['SCARBOROUGH',-79.235,43.81],['DOWNTOWN',-79.396,43.664],['Lake Ontario',-79.245,43.615]];return `<g pointer-events="none"><path d="${lake.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join(' ')}Z" fill="#e3ebf0" stroke="#9ab5ce" stroke-width="1" stroke-dasharray="3 2"/>${labels.map(([label,x,y])=>`<text class="refplace" x="${X(x)}" y="${Y(y)}" font-size="${label==='Lake Ontario'?13:10}" font-weight="${label==='Lake Ontario'?500:650}" font-style="${label==='Lake Ontario'?'italic':'normal'}" fill="#56718d" text-anchor="middle">${label}</text>`).join('')}</g>`}
@@ -3247,7 +3244,7 @@ function timeline(o,m){let day=o.day,lo=6*60,hi=20*60,x=n=>140+(Math.max(lo,Math
 function q4(t){let offers=t.o.filter(o=>o.left>0&&(!state.offerDonor||o.donor===state.offerDonor)),o=offers.find(o=>o.id===state.offer);if(!o){o=offers.find(o=>matches(o).some(m=>m.kg>=20))||offers.find(o=>matches(o).length)||offers[0];state.offer=o?.id;state.candidate=0}let ms=o?matches(o):[],m=ms[state.candidate]||ms[0];return `<div class="layout"><section class="panel"><div class="panelhead"><h3>Explore a possible additional transfer</h3>${state.offerDonor?`<button class="small" id="clearDonor">All donors (clear ${state.offerDonor})</button>`:''}</div><label>Unallocated offer<select id="offer" style="width:100%">${offers.map(o=>`<option value="${o.id}" ${o.id===state.offer?'selected':''}>${o.id} · ${o.donor} · Oct ${Number(o.day.slice(-2))} · ${catName(o.cat)} · ${o.left} kg remaining</option>`).join('')||'<option>No unallocated offers</option>'}</select></label>${o?`<div class="q4summary"><span><b>${fmt(o.left)} kg</b> available</span><span>Pickup ${o.ready.slice(11)}–${o.by.slice(11)}</span><span>Use-by ${o.use.replace('T',' ')}</span><span>Cold chain: ${C[o.cat].cold}</span></div>`:''}${m?`<div class="timeline"><h3>Time-window alignment</h3>${timeline(o,m)}<div class="legend"><span style="color:#2563b8">Blue = pickup</span><span style="color:#bc582d">Orange = acceptance</span><span>Gray = vehicle / existing trips</span><span style="color:#514b9b">Indigo = proposed trip</span></div></div>`:''}<div class="detail-block"><h3>${ms.length} candidate receiver–vehicle combinations</h3><p class="caption">Sorted by transferable kg, then shortest straight-line distance. Each row is an independent alternative; do not sum them.</p><div class="tablewrap scroll"><table><thead><tr><th>Receiver / request</th><th>Vehicle</th><th>kg</th><th>km</th><th>Pickup</th></tr></thead><tbody>${ms.map((m,i)=>`<tr class="pick ${i===state.candidate?'selected':''}" tabindex="0" data-candidate="${i}"><td>${m.r.receiver} / ${m.r.id}</td><td>${m.v.id}</td><td>${m.kg}</td><td>${m.km.toFixed(1)}</td><td>${hh(m.start)}</td></tr>`).join('')||'<tr><td colspan="5">No feasible additional match under these assumptions.</td></tr>'}</tbody></table></div></div></section><aside class="panel"><h3>${m?'Selected candidate':'Matching constraints'}</h3>${m?`<div class="detail-title">${o.donor} → ${m.r.receiver}</div><span class="chip">Scenario-feasible, not booked</span><div class="impact"><strong>${fmt(m.kg)} kg</strong> potentially redistributed<div class="caption">Request unmet: ${m.r.left} → ${m.r.left-m.kg} kg · ${Math.round(100*m.kg/m.r.left)}% covered</div>${bar(m.kg,m.r.left,'#2563b8')}<div class="caption">Offer unallocated: ${o.left} → ${o.left-m.kg} kg · ${Math.round(100*m.kg/o.left)}% used</div>${bar(m.kg,o.left,'#2563b8')}</div>${row('Request / vehicle',m.r.id+' / '+m.v.id)}${row('Vehicle capacity',m.v.cap+' kg')}${row('Receiver daily capacity left',m.cap+' kg')}${row('Cold intake capacity left',Number.isFinite(m.coldCap)?m.coldCap+' kg':'Not required')}${row('Refrigerated vehicle',m.v.cold)}${row('Estimated duration',m.duration+' min')}${row('Straight-line distance',m.km.toFixed(2)+' km')}${row('Proposed pickup / delivery',hh(m.start)+' / '+hh(m.end))}<p class="caption">An independent what-if trip. Baseline totals do not change.</p>`:'<p class="caption">Choose another offer or change the category/date filter.</p>'}<details class="detail-block compact-details"><summary>What the model checks & assumptions</summary><p class="caption">Same date and category; remaining quantities; vehicle and receiver capacity; refrigeration; pickup, acceptance and use-by windows; vehicle shift and existing trip overlap.</p><div class="callout warn">Travel estimate: 25 km/h straight-line + 10 min handling, rounded up to 5 min (minimum 15). No road network, repositioning time or routing optimization. Not a food safety assessment.</div></details></aside></div>`}
 const course=[['Exploration','Locate and recognize sites; compare selected site attributes.','Coordinate + Token (Area as reference context)','Position encodes historical coordinates; shape and hue distinguish entity type; opacity indicates filtered activity.','Filtering, selecting, drilling; click and zoom/pan.','Spatial overview with linked details.'],['Diagnosis','Detect and compare spatial concentrations of remaining supply and need.','Coordinate + Cell + Spectrum; linked bars','Cell position encodes location; split cells encode two quantities using a shared fixed intensity scale. Paired bars share a kg scale within the selected view.','Filtering, selecting, comparing; click a cell, change layer.','Suppression and zoom/pan; linked detail.'],['Exploration / reasoning','Trace relationships and compare transfer quantities with remaining gaps.','Coordinate + Token + Link; optional Cell + Spectrum','Position, shape, link direction and width; user-controlled overlay combines grid and network.','Filtering, selecting, drilling, comparing and user-controlled blending; toggle the gap grid and select links.','Suppression via link limit; zoom/pan and linked detail.'],['Decision-making','Evaluate a possible additional trip against multiple constraints.','List + Coordinate + Track','Rows encode alternative matches; horizontal position and length encode time windows and trip duration.','Filtering, selecting, comparing, what-if examination; select offer and candidate.','Scrolling and linked detail; candidate time-window context.']];
 
-const GEO=window.GEO_DATA;
+let GEO=null;
 const Q0={focus:null,scale:1,tx:0,ty:0,w:0,h:0,ready:false,basemap:true,poverty:false,zone:'demand',deliv:'reach',needView:'n',im2pal:'rasp',pzflip:false,donors:true,layers:{food_bank:true,meal_program:true,food_delivery:true,other_food_program:true}};
 function q0DonorsOn(){if(Q0.zone==='demand')return Q0.donors!==false;return Q0.zone==='tank'||Q0.zone==='bivar'||Q0.zone==='imbal'||Q0.zone==='imbal2'}
 const Q0_TILE_SIZE=256,Q0_TILE_MAXZ=16,Q0_TILE_MINZ=5;
@@ -4114,7 +4111,7 @@ function q0PrismBuild(){
       if(!_cp){_cp=`q0pz${_g}c${_nc++}`;_cm.set(_k,_cp);_clips+=`<clipPath id="${_cp}"><rect x="${_f(_b[0]-_e)}" y="${_f(_y0)}" width="${_f(_b[2]-_b[0]+2*_e)}" height="${_f(_y1-_y0+_vo)}"/></clipPath>`}
     }
     let _pid=_tdm.get(_a.i);
-    if(!_pid){_pid=`q0pz${_g}p${_a.i}`;_tdm.set(_a.i,_pid);_topDefs+=`<path id="${_pid}" vector-effect="non-scaling-stroke" d="${_a.g.d}"/>`}
+    if(!_pid){_pid=`q0pz${_g}p${_a.i}`;_tdm.set(_a.i,_pid);_topDefs+=`<path id="${_pid}" d="${_a.g.d}"/>`}
     const _o=_a.r.p;
     return `<use class="${_o.getAttribute('class')}" href="#${_pid}" tabindex="0" style="--bv:${_a.r.col}" data-ed="${_a.r.id}" data-tip="${q0Esc(_o.getAttribute('data-tip'))}" transform="translate(0 ${_f(-_a.hw)})"${_cp?` clip-path="url(#${_cp})"`:''}/>`;
   };
@@ -4543,7 +4540,7 @@ function q0DeliveryInnerHtml(){
     `<mask id="q0dmask" maskUnits="userSpaceOnUse" x="-1" y="-1" width="${Q0_WORLD.S+2}" height="${Q0_WORLD.S+2}"><rect x="-1" y="-1" width="${Q0_WORLD.S+2}" height="${Q0_WORLD.S+2}" fill="#fff"/>${disc('#000')}</mask></defs>`+
     `<g opacity=".10">${disc(Q0_DELIV_HUE)}</g>`+
     `<g>${disc('url(#q0dkern)')}</g>`+
-    `<g mask="url(#q0dmask)">${disc('none',` stroke="#1b5e20" stroke-width="3.2" vector-effect="non-scaling-stroke"`)}</g>`;
+    `<g mask="url(#q0dmask)" class="q0-deliv-rim">${disc('none')}</g>`;
 }
 function q0EnsureDeliv(){
   const g=$('q0deliv');if(!g||g.dataset.built)return g;
@@ -5068,6 +5065,14 @@ function q0Apply(scaleChanged){
   g.setAttribute('transform',`translate(${Q0.tx} ${Q0.ty}) scale(${Q0.scale})`);
   if(q0PzOn())q0PrismPlace(scaleChanged);
   if(scaleChanged!==false){
+    const svg=$('q0map');
+    if(svg&&Q0.scale>0){
+      const inv=1/Q0.scale;
+      svg.style.setProperty('--q0u',inv.toFixed(9)+'px');
+      svg.style.setProperty('--q0d43',(4*inv).toFixed(9)+'px '+(3*inv).toFixed(9)+'px');
+      svg.style.setProperty('--q0d53',(5*inv).toFixed(9)+'px '+(3*inv).toFixed(9)+'px');
+      svg.style.setProperty('--q0d75',(7*inv).toFixed(9)+'px '+(5*inv).toFixed(9)+'px');
+    }
     q0ScaleVisiblePts();
     q0RidingLiftPos(false);
     if(Q0.zone==='tank'){q0TankZoom();q0TankSelLabel()}
@@ -5522,7 +5527,54 @@ function navigateRetail(id){
   render();
 }
 
+let torontoInited=false;
+function initTorontoData(){
+  if(torontoInited||!window.APP_DATA)return;
+  torontoInited=true;
+  D=window.APP_DATA;
+  sites=[...D.donors.map(x=>({...x,kind:'donor'})),...D.receivers.map(x=>({...x,kind:'receiver'}))];
+  S=Object.fromEntries(sites.map(x=>[x.id,x]));
+  C=Object.fromEntries(D.cats.map(x=>[x.id,x]));
+  baselineGrid=cells(siteStats({o:D.offers,r:D.demand}));
+  gridMax=Math.ceil(Math.max(1,...baselineGrid.flatMap(c=>[c.sur,c.un]))/100)*100;
+  if($('cat'))$('cat').innerHTML='<option value="all">All food categories</option>'+D.cats.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  if($('day'))$('day').innerHTML='<option value="all">All 30 days</option>'+Array.from({length:30},(_,i)=>`<option value="2026-10-${String(i+1).padStart(2,'0')}">October ${i+1}</option>`).join('');
+}
+const _scriptPromises={},_bundlePromises={},bundleReady={retail:false,map:false,toronto:false};
+function loadScript(src){
+  if(_scriptPromises[src])return _scriptPromises[src];
+  return (_scriptPromises[src]=new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src=src;s.async=false;
+    s.onload=()=>resolve();
+    s.onerror=()=>{delete _scriptPromises[src];s.remove();reject(new Error('Failed to load '+src))};
+    document.head.appendChild(s);
+  }));
+}
+function ensureBundle(kind){
+  if(bundleReady[kind])return Promise.resolve();
+  if(_bundlePromises[kind])return _bundlePromises[kind];
+  let p;
+  if(kind==='retail'){
+    p=Promise.all([loadScript('retail_rescue_glance/d3.v7.9.0.min.js'),loadScript('retail_rescue_glance/data.js')]).then(()=>{
+      if(typeof window.__initRetailBundle==='function')window.__initRetailBundle();
+      bundleReady.retail=true;
+    });
+  }else if(kind==='map'){
+    p=Promise.all([loadScript('geo.js'),loadScript('ours_data.js'),loadScript('geo_ridings.js')]).then(()=>{
+      GEO=window.GEO_DATA;q0BallMaxCache=null;bundleReady.map=true;
+    });
+  }else if(kind==='toronto'){
+    p=loadScript('data.js').then(()=>{initTorontoData();bundleReady.toronto=true});
+  }else{
+    return Promise.resolve();
+  }
+  return (_bundlePromises[kind]=p.catch(err=>{delete _bundlePromises[kind];throw err}));
+}
+window.ensureBundle=ensureBundle;window.__bundleReady=bundleReady;
+let renderSeq=0;
 function render(){
+  const seq=++renderSeq;
   $('tip').style.display='none';
   q0SvgRect=null;q0DockObs=null;
   if(state.top!=='map'){
@@ -5532,13 +5584,45 @@ function render(){
   }
   renderChrome();
   const mapPane=$('map-pane');
+  const wantTop=state.top;
+  if(!bundleReady[wantTop]){
+    if(wantTop!=='retail')rrPark();
+    if(mapPane)mapPane.hidden=wantTop!=='map';
+    if(wantTop==='map'){
+      state.tab=0;$('screen').innerHTML='';
+      if(mapPane&&!$('q0map'))mapPane.innerHTML='<div class="panel" style="margin:auto">Loading Ontario Food Access Map…</div>';
+      if($('prev'))$('prev').disabled=true;if($('next'))$('next').disabled=false;
+      if($('progress'))$('progress').textContent='T7 / Map';
+    }else if(wantTop==='retail'){
+      $('screen').innerHTML='';
+      const box=$('rr'),v=$('view');
+      if(box)box.hidden=false;
+      if(v&&(!window.App||!App.rrRoute))v.innerHTML='<p class="muted" style="padding:24px">Loading Retail Rescue charts…</p>';
+    }else{
+      if(!(state.tab>=1&&state.tab<=4))state.tab=1;
+      state.q=state.tab-1;
+      $('screen').innerHTML='<div class="panel">Loading Toronto case study…</div>';
+      if($('prev'))$('prev').disabled=state.tab<=1;if($('next'))$('next').disabled=state.tab===4;
+      if($('progress'))$('progress').textContent=`T7 / Q${state.q+1} · ${names[state.q]}`;
+    }
+    ensureBundle(wantTop).then(()=>{
+      if(renderSeq!==seq||state.top!==wantTop)return;
+      render();
+    },()=>{
+      if(renderSeq!==seq||state.top!==wantTop)return;
+      if(wantTop==='map'&&mapPane)mapPane.innerHTML='<div class="panel" style="margin:auto">Failed to load map data.</div>';
+      else if(wantTop==='retail'&&$('view'))$('view').innerHTML='<p class="muted" style="padding:24px">Failed to load Retail Rescue data.</p>';
+      else $('screen').innerHTML='<div class="panel">Failed to load Toronto case study data.</div>';
+    });
+    return;
+  }
   if(state.top==='map'){
     rrPark();
     state.tab=0;
     $('screen').innerHTML='';
     if(mapPane){
       mapPane.hidden=false;
-      if(!mapPane.firstElementChild){
+      if(!$('q0map')){
         mapPane.innerHTML=q0();
         bindQ0Map();
       }else{
@@ -5576,11 +5660,11 @@ function resetMap(){state.zoom=1;state.dx=state.dy=0;render()}
 function zoom(f){state.zoom=Math.max(1,Math.min(4,state.zoom*f));if(state.zoom===1)state.dx=state.dy=0;render()}
 let suppressMapClick=false;
 function bindMap(){let svg=$('map');if(!svg)return;let start=null,moved=false;svg.addEventListener('pointerdown',e=>{if(state.zoom===1)return;start={x:e.clientX,y:e.clientY,dx:state.dx,dy:state.dy};moved=false});svg.addEventListener('pointermove',e=>{if(!start)return;let px=e.clientX-start.x,py=e.clientY-start.y;if(!moved&&Math.hypot(px,py)<5)return;if(!moved)svg.setPointerCapture(e.pointerId);moved=true;let factor=W/svg.getBoundingClientRect().width;state.dx=Math.max(-(state.zoom-1)*(R-L)/2,Math.min((state.zoom-1)*(R-L)/2,start.dx+px*factor));state.dy=Math.max(-(state.zoom-1)*(B-T)/2,Math.min((state.zoom-1)*(B-T)/2,start.dy+py*factor));svg.querySelector('g[clip-path] > g').setAttribute('transform',`translate(${(1-state.zoom)*(L+R)/2+state.dx} ${(1-state.zoom)*(T+B)/2+state.dy}) scale(${state.zoom})`)});svg.addEventListener('pointerup',()=>{start=null;if(moved){suppressMapClick=true;render();setTimeout(()=>suppressMapClick=false,100)}});svg.addEventListener('pointercancel',()=>{start=null;if(moved)render()})}
-$('cat').innerHTML='<option value="all">All food categories</option>'+D.cats.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');$('day').innerHTML='<option value="all">All 30 days</option>'+Array.from({length:30},(_,i)=>`<option value="2026-10-${String(i+1).padStart(2,'0')}">October ${i+1}</option>`).join('');
+const navEl=$('nav');if(navEl)navEl.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('button[data-top]');if(b&&!bundleReady[b.dataset.top])ensureBundle(b.dataset.top).catch(()=>{})});
 function changed(){state.cat=$('cat').value;state.day=$('day').value;state.edge=null;state.offer=null;state.offerDonor=null;state.candidate=0;render()}
 $('cat').onchange=changed;$('day').onchange=changed;$('reset').onclick=()=>{$('cat').value=$('day').value='all';Object.assign(state,{site:null,cell:null,edge:null,layer:'both',overlay:false,zoom:1,dx:0,dy:0,linkLimit:20,kind:'both',refmap:true,offerDonor:null});changed()};$('prev').onclick=()=>navigateTab(Math.max(1,state.tab-1));$('next').onclick=()=>navigateTab(Math.min(4,state.tab+1));
 document.addEventListener('click',e=>{if(suppressMapClick&&e.target.closest('#map,#q0map'))return;let t=e.target.closest('button,[data-site],[data-cell],[data-edge],[data-candidate]');if(!t)return;if(t.dataset.top){navigateTop(t.dataset.top);return}if(t.dataset.sub!==undefined){state.top='toronto';navigateTab(+t.dataset.sub);return}if(t.dataset.rr){navigateRetail(t.dataset.rr);return}if(t.dataset.tab!==undefined)navigateTab(+t.dataset.tab);else if(t.dataset.nav!==undefined)navigate(+t.dataset.nav);else if(t.dataset.site){state.site=state.site===t.dataset.site?null:t.dataset.site;state.edge=null;render()}else if(t.dataset.cell!==undefined){state.cell=+t.dataset.cell;render()}else if(t.dataset.edge){state.edge=t.dataset.edge;render()}else if(t.dataset.candidate!==undefined){state.candidate=+t.dataset.candidate;render()}else if(t.id==='plus')zoom(1.3);else if(t.id==='minus')zoom(1/1.3);else if(t.id==='homeMap')resetMap();else if(t.id==='clearCell'){state.cell=null;render()}else if(t.id==='clearNetwork'){state.site=null;state.edge=null;render()}else if(t.dataset.locate){state.site=t.dataset.locate;state.kind='both';navigate(0)}else if(t.id==='goMatches'){state.offerDonor=t.dataset.donor;state.offer=null;state.candidate=0;navigate(3)}else if(t.id==='clearDonor'){state.offerDonor=null;state.offer=null;state.candidate=0;render()}else if(t.id==='goNetwork')navigate(2)});
-document.addEventListener('change',e=>{let t=e.target;if(t.id==='kind'){state.kind=t.value;if(state.site&&state.kind!=='both'&&S[state.site].kind!==state.kind)state.site=null;render()}else if(t.id==='refmap'){state.refmap=t.checked;render()}else if(t.id==='layer'){state.layer=t.value;render()}else if(t.id==='overlay'){state.overlay=t.checked;render()}else if(t.id==='linkLimit'){state.linkLimit=+t.value;render()}else if(t.id==='offer'){state.offer=t.value;state.candidate=0;render()}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-site],[data-cell],[data-edge],[data-candidate]')&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('change',e=>{let t=e.target;if(t.id==='kind'){state.kind=t.value;if(state.site&&state.kind!=='both'&&S[state.site]&&S[state.site].kind!==state.kind)state.site=null;render()}else if(t.id==='refmap'){state.refmap=t.checked;render()}else if(t.id==='layer'){state.layer=t.value;render()}else if(t.id==='overlay'){state.overlay=t.checked;render()}else if(t.id==='linkLimit'){state.linkLimit=+t.value;render()}else if(t.id==='offer'){state.offer=t.value;state.candidate=0;render()}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-site],[data-cell],[data-edge],[data-candidate]')&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 let tipLast='',tipW=0,tipH=0;
 function showTip(text,x,y){const tip=$('tip');if(tip.style.display!=='block'||text!==tipLast){tipLast=text;tip.textContent=text;tip.style.display='block';tipW=tip.offsetWidth;tipH=tip.offsetHeight}const left=Math.max(8,Math.min(x+12,window.innerWidth-tipW-8)),top=y-tipH-10<8?Math.min(window.innerHeight-tipH-8,y+16):y-tipH-10;tip.style.left=left+'px';tip.style.top=Math.max(8,top)+'px'}
 document.addEventListener('pointermove',e=>{if(state.top==='retail')return;const q0m=$('q0map'),tip=$('tip');if(q0m&&q0m.classList.contains('dragging')){if(tip.style.display!=='none')tip.style.display='none';return}let t=e.target.closest('[data-tip]');if(typeof q0BallTipText!=='undefined'&&q0BallTipText&&e.target.closest('#q0map')){showTip(q0BallTipText,e.clientX,e.clientY);return}if(t&&t.dataset.tip)showTip(t.dataset.tip,e.clientX,e.clientY);else if(tip.style.display!=='none')tip.style.display='none'});
