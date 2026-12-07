@@ -570,8 +570,14 @@ footer.clean a { color: var(--text-secondary); }
     if (saved && typeof saved === "object") Object.assign(App.state, saved);
   } catch (e) { /* storage unavailable: start fresh */ }
 
+  let saveSoonTimer = 0;
   App.save = function () {
+    if (saveSoonTimer) { clearTimeout(saveSoonTimer); saveSoonTimer = 0; }
     try { localStorage.setItem(STORE_KEY, JSON.stringify(App.state)); } catch (e) { /* ignore */ }
+  };
+  App.saveSoon = function () {
+    if (saveSoonTimer) clearTimeout(saveSoonTimer);
+    saveSoonTimer = setTimeout(() => { saveSoonTimer = 0; App.save(); }, 250);
   };
   App.reset = function () {
     App.state = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -598,7 +604,12 @@ footer.clean a { color: var(--text-secondary); }
     { id: "FOODHERO", short: "FoodHero", slot: "--s5" },
     { id: "ODDBUNCH", short: "Odd Bunch", slot: "--s8" },
   ];
-  App.cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  let cssCache = null;
+  App.clearCssCache = () => { cssCache = null; };
+  App.cssVar = (name) => {
+    if (!cssCache) cssCache = Object.create(null);
+    return name in cssCache ? cssCache[name] : (cssCache[name] = getComputedStyle(document.documentElement).getPropertyValue(name).trim());
+  };
   const ORG_SHORT = {
     SECONDHARVEST: "Second Harvest", FOODBANKSCANADA: "Food Banks Canada", FEEDONTARIO: "Feed Ontario",
     WHOLEFOODS: "Whole Foods", SEVENELEVEN: "7-Eleven", TIMHORTONS: "Tim Hortons", COUCHETARD: "Circle K / Couche-Tard",
@@ -714,23 +725,31 @@ footer.clean a { color: var(--text-secondary); }
     const t = el("table", { class: "data" });
     t.append(el("thead", {}, el("tr", {}, columns.map((c) => el("th", { class: c.num ? "n" : "" }, c.label)))));
     const tb = el("tbody");
-    for (const r of rows) {
-      tb.append(el("tr", {}, columns.map((c) => {
-        const v = typeof c.get === "function" ? c.get(r) : r[c.key];
-        if (v instanceof Node) return el("td", { class: c.num ? "n" : "" }, v);
-        return el("td", { class: c.num ? "n" : "" }, v == null ? "–" : String(v));
-      })));
-    }
     t.append(tb);
     wrap.append(t);
     d.append(wrap);
+    let built = false;
+    d.addEventListener("toggle", () => {
+      if (built || !d.open) return;
+      built = true;
+      const frag = document.createDocumentFragment();
+      for (const r of rows) {
+        frag.append(el("tr", {}, columns.map((c) => {
+          const v = typeof c.get === "function" ? c.get(r) : r[c.key];
+          if (v instanceof Node) return el("td", { class: c.num ? "n" : "" }, v);
+          return el("td", { class: c.num ? "n" : "" }, v == null ? "–" : String(v));
+        })));
+      }
+      tb.append(frag);
+    });
     parent.append(d);
     return d;
   };
   App.linkCell = (r) => (r && r.link ? el("a", { href: r.link, target: "_blank", rel: "noopener" }, (r.where || "source").split(",").slice(0, 2).join(",") + " ↗") : "–");
 
   // ------------------------------------------------------------ tooltip
-  const tip = () => document.getElementById("tip");
+  let tipEl = null, tipW = 0, tipH = 0;
+  const tip = () => (tipEl && tipEl.isConnected ? tipEl : (tipEl = document.getElementById("tip")));
   App.tip = {
     /** rows: [{label, value, color}] ; values lead, labels follow. */
     show(evt, title, rows, note) {
@@ -746,6 +765,7 @@ footer.clean a { color: var(--text-secondary); }
       }
       if (note) t.append(el("div", { class: "tt-note" }, note));
       t.classList.add("on");
+      tipW = t.offsetWidth; tipH = t.offsetHeight;
       App.tip.move(evt);
     },
     move(evt) {
@@ -755,10 +775,10 @@ footer.clean a { color: var(--text-secondary); }
       else if (evt && evt.target && evt.target.getBoundingClientRect) {
         const b = evt.target.getBoundingClientRect(); x = b.right; y = b.top;
       } else { x = 20; y = 20; }
-      const w = t.offsetWidth, h = t.offsetHeight;
+      if (!tipW && !tipH) { tipW = t.offsetWidth; tipH = t.offsetHeight; }
       let left = x + 14, top = y + 14;
-      if (left + w > window.innerWidth - 8) left = x - w - 14;
-      if (top + h > window.innerHeight - 8) top = y - h - 14;
+      if (left + tipW > window.innerWidth - 8) left = x - tipW - 14;
+      if (top + tipH > window.innerHeight - 8) top = y - tipH - 14;
       t.style.left = Math.max(8, left) + "px";
       t.style.top = Math.max(8, top) + "px";
     },
@@ -898,9 +918,17 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
   };
   App.storeYears = (org, banner, geo) => [...new Set(storeRows(org, banner, geo).map(effYear))].sort((a, b) => a - b);
 
+  const obsByOrg = new Map();
+  for (const o of D.obs) {
+    let list = obsByOrg.get(o.org_id);
+    if (!list) { list = []; obsByOrg.set(o.org_id, list); }
+    list.push(o);
+  }
+  App.orgObs = (org) => obsByOrg.get(org) || [];
+
   /** Preferred annual observations of one metric for one org (optionally filtered by detail), one per year. */
   App.annual = function (org, metric, detail) {
-    const rows = D.obs.filter((o) => o.org_id === org && o.metric === metric && o.period_type === "annual" && o.preferred === 1 &&
+    const rows = App.orgObs(org).filter((o) => o.metric === metric && o.period_type === "annual" && o.preferred === 1 &&
       (detail == null ? !o.detail : o.detail === detail));
     const by = new Map();
     for (const r of rows) if (!by.has(+r.period)) by.set(+r.period, r);
@@ -971,9 +999,14 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
       const t = this, full = t.textContent;
       if (maxW < 18) { t.textContent = ""; return; }
       if (t.getComputedTextLength() <= maxW) return;
-      let s = full;
-      while (s.length > 1 && t.getComputedTextLength() > maxW) { s = s.slice(0, -1); t.textContent = s + "…"; }
-      if (s.length <= 2) t.textContent = "";
+      let lo = 3, hi = full.length - 1, best = 0;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        t.textContent = full.slice(0, mid) + "…";
+        if (t.getComputedTextLength() <= maxW) { best = mid; lo = mid + 1; }
+        else hi = mid - 1;
+      }
+      t.textContent = best > 2 ? full.slice(0, best) + "…" : "";
     });
   };
 })();
@@ -1664,10 +1697,6 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
         .attr("stroke-dasharray", (d) => (d.data.kind === "rest" ? "4 3" : null))
         .transition(T).attr("width", (d) => Math.max(0, x(d.x1) - x(d.x0) - 1));
       const labW = (d) => x(d.x1) - x(d.x0) - 12;
-      cells.select("text.ice-name").style("fill", ink).style("font-weight", (d) => (d.depth <= 1 ? 600 : null))
-        .text((d) => (d.data.kind === "root" && focus !== root ? "◂ " : "") + d.data.name).each(function (d) { App.fitText(d3.select(this), labW(d)); });
-      cells.select("text.ice-val").style("fill", ink)
-        .text((d) => (st.measure === "donated" ? fmt.t(d.value) : `${fmt.int(d.value)} stores`)).each(function (d) { App.fitText(d3.select(this), labW(d)); });
       cells.style("display", (d) => (inView(d) ? null : "none"))
         .attr("role", "button").attr("aria-label", (d) => tip(d)[0])
         .on("click", (evt, d) => {
@@ -1675,6 +1704,12 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
           st.focus = target.data.id; App.save(); draw();
         })
         .on("keydown", (evt) => { if (evt.key === "Enter" || evt.key === " ") { evt.preventDefault(); evt.currentTarget.dispatchEvent(new MouseEvent("click")); } });
+      cells.select("text.ice-name").style("fill", ink).style("font-weight", (d) => (d.depth <= 1 ? 600 : null))
+        .text((d) => (d.data.kind === "root" && focus !== root ? "◂ " : "") + d.data.name)
+        .each(function (d) { if (inView(d)) App.fitText(d3.select(this), labW(d)); });
+      cells.select("text.ice-val").style("fill", ink)
+        .text((d) => (st.measure === "donated" ? fmt.t(d.value) : `${fmt.int(d.value)} stores`))
+        .each(function (d) { if (inView(d)) App.fitText(d3.select(this), labW(d)); });
       App.hover(cells, tip);
 
       // breadcrumb (wayfinding)
@@ -1860,7 +1895,7 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
       const line = d3.line().x((p) => x(p.year)).y((p) => y(val(p)));
       for (const s of shown) {
         const col = App.orgColor(s.c);
-        const gs = g.append("g").attr("opacity", faded(s.c) ? 0.15 : 1);
+        const gs = g.append("g").attr("data-chain", s.c).attr("opacity", faded(s.c) ? 0.15 : 1);
         if (st.breaks) {
           for (const seg of s.segs) gs.append("path").attr("d", line(seg)).attr("fill", "none").attr("stroke", col).attr("stroke-width", 2.5);
           // soft changes: join with dots across the change year
@@ -1886,7 +1921,7 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
         const s = shown.find((q) => q.c === ch.chain);
         const p = s.pts.find((q) => q.year === ch.year);
         const xx = x(ch.year) - (ch.type === "break" ? 0.5 * (x(ch.year) - x(ch.year - 1)) : 0);
-        const mg = g.append("g").attr("class", "chg").attr("opacity", faded(ch.chain) ? 0.15 : 1);
+        const mg = g.append("g").attr("class", "chg").attr("data-chain", ch.chain).attr("opacity", faded(ch.chain) ? 0.15 : 1);
         mg.append("line").attr("x1", xx).attr("x2", xx).attr("y1", H - M.b).attr("y2", y(val(p)) + 8)
           .attr("stroke", App.orgColor(ch.chain)).attr("stroke-dasharray", "2 3").attr("stroke-width", 1.4);
         const b = mg.append("g").attr("transform", `translate(${xx},${H - M.b - 10 - (i % 2) * 18})`);
@@ -1896,21 +1931,32 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
       });
       // crosshair
       const cross = g.append("line").attr("y1", M.t).attr("y2", H - M.b).attr("stroke", App.cssVar("--axis-muted")).attr("opacity", 0);
+      let lastYr = null;
       g.append("rect").attr("x", M.l).attr("width", iw).attr("y", M.t).attr("height", H - M.b - M.t - 24).attr("fill", "transparent")
         .on("pointermove", (evt) => {
           const [mx] = d3.pointer(evt);
           const yr = Math.round(x.invert(mx));
-          cross.attr("x1", x(yr)).attr("x2", x(yr)).attr("opacity", 0.6);
-          const rows = shown.map((s) => { const p = s.pts.find((q) => q.year === yr); return { value: p ? (st.index ? fmt.num(p.iv, 0) : m.f(p.v)) + (p.lower ? " ↑" : "") : "–", label: App.chainName(s.c) + (p ? "" : " (no figure)"), color: App.orgColor(s.c) }; });
-          App.tip.show(evt, String(yr), rows, st.index ? "Index: each comparable stretch starts at 100." : m.unit);
+          if (yr !== lastYr) {
+            lastYr = yr;
+            cross.attr("x1", x(yr)).attr("x2", x(yr)).attr("opacity", 0.6);
+            const rows = shown.map((s) => { const p = s.pts.find((q) => q.year === yr); return { value: p ? (st.index ? fmt.num(p.iv, 0) : m.f(p.v)) + (p.lower ? " ↑" : "") : "–", label: App.chainName(s.c) + (p ? "" : " (no figure)"), color: App.orgColor(s.c) }; });
+            App.tip.show(evt, String(yr), rows, st.index ? "Index: each comparable stretch starts at 100." : m.unit);
+          } else {
+            App.tip.move(evt);
+          }
         })
-        .on("pointerleave", () => { cross.attr("opacity", 0); App.tip.hide(); })
+        .on("pointerleave", () => { lastYr = null; cross.attr("opacity", 0); App.tip.hide(); })
         .lower();
       svg.selectAll("g.pt, g.chg g").raise();
 
+      function updateFocus() {
+        svg.selectAll("[data-chain]").attr("opacity", function () { return faded(this.getAttribute("data-chain")) ? 0.15 : 1; });
+        legend.querySelectorAll("button.chip").forEach((b) => b.setAttribute("aria-pressed", String(st.focus === b.dataset.chain)));
+      }
+
       // legend (click to focus)
-      legend.replaceChildren(...S.map((s) => el("button", { type: "button", class: "chip", "aria-pressed": String(st.focus === s.c), disabled: s.pts.length ? null : "",
-        onclick: () => { st.focus = st.focus === s.c ? null : s.c; App.save(); draw(); } },
+      legend.replaceChildren(...S.map((s) => el("button", { type: "button", class: "chip", "data-chain": s.c, "aria-pressed": String(st.focus === s.c), disabled: s.pts.length ? null : "",
+        onclick: () => { st.focus = st.focus === s.c ? null : s.c; App.save(); updateFocus(); } },
         [el("i", { style: { background: App.orgColor(s.c) } }), App.chainName(s.c) + (s.pts.length ? "" : " — not published")])));
 
       // notes
@@ -2127,19 +2173,39 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
 
   function co2(ctx) {
     const st = App.state.co2 || (App.state.co2 = { factor: 3.24, period: 2025, log: false });
-    const fCtl = App.slider("Factor (kg CO₂e per kg of food)", { min: 0.1, max: 4, step: 0.01, value: st.factor, format: (v) => v.toFixed(2) }, (v) => setFactor(v));
-    const snaps = el("span", { class: "snaps" }, NAMED.map((n) => el("button", { type: "button", class: "btn small", onclick: () => setFactor(+n.k.toFixed(2)) }, `${n.short} ${n.k.toFixed(2)}`)));
+    const fCtl = App.slider("Factor (kg CO₂e per kg of food)", { min: 0.1, max: 4, step: 0.01, value: st.factor, format: (v) => v.toFixed(2) }, (v) => setFactor(v, false));
+    fCtl.input.addEventListener("change", () => App.save());
+    const snaps = el("span", { class: "snaps" }, NAMED.map((n) => el("button", { type: "button", class: "btn small", onclick: () => setFactor(+n.k.toFixed(2), true) }, `${n.short} ${n.k.toFixed(2)}`)));
     const box = el("span");
     const sync = () => box.replaceChildren(
       App.seg([[2022, "2022"], [2023, "2023"], [2024, "2024"], [2025, "2025"], ["cum", "Multi-year (published)"]], st.period, (v) => { st.period = v; App.save(); sync(); draw(); }, "Period"),
       App.seg([[false, "Linear"], [true, "Log"]], st.log, (v) => { st.log = v; App.save(); sync(); draw(); }, "Axis"));
     sync();
     ctx.controls.append(fCtl.node, snaps, box);
-    let handle = null, fx = null;
-    function setFactor(v) {
-      st.factor = v; fCtl.input.value = v; fCtl.output.textContent = v.toFixed(2); App.save();
+    let handle = null, fx = null, rowState = null, factorRaf = 0;
+    function applyFactor() {
+      factorRaf = 0;
       if (handle) handle.attr("transform", `translate(${fx(st.factor)},43)`);
+      const inBounds = st.factor >= KMIN && st.factor <= KMAX;
+      if (rowState && rowState.domainInBounds && inBounds) {
+        const f = st.factor, sc = rowState.x;
+        for (const it of rowState.items) it.dot.attr("cx", sc(it.r.tonnes * f));
+        rowState.bEl.textContent = `At ${f.toFixed(2)} kg CO₂e/kg: `;
+        rowState.eEl.textContent = fmt.int(rowState.big.tonnes * f);
+        return;
+      }
       drawRows();
+    }
+    function setFactor(v, immediate) {
+      st.factor = v; fCtl.input.value = v; fCtl.output.textContent = v.toFixed(2);
+      if (immediate) {
+        if (factorRaf) { cancelAnimationFrame(factorRaf); factorRaf = 0; }
+        App.save();
+        applyFactor();
+        return;
+      }
+      App.saveSoon();
+      if (!factorRaf) factorRaf = requestAnimationFrame(applyFactor);
     }
 
     const card = App.card(ctx.g, { vid: "V5", title: "How much CO₂e is avoided? It depends on the factor you pick", prov: "computed", blend: "[CR•SP•TK•FS]",
@@ -2170,7 +2236,7 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
       svgF.append("rect").attr("x", fx(KMIN)).attr("width", fx(KMAX) - fx(KMIN)).attr("y", 38).attr("height", 10).attr("rx", 5).attr("fill", App.cssVar("--seq-100"));
       svgF.append("g").attr("class", "axis").attr("transform", "translate(0,62)").call(d3.axisBottom(fx).ticks(8));
       for (const n of NAMED) {
-        const g = svgF.append("g").attr("transform", `translate(${fx(n.k)},0)`).attr("class", "snap").style("cursor", "pointer").on("click", () => setFactor(+n.k.toFixed(2)));
+        const g = svgF.append("g").attr("transform", `translate(${fx(n.k)},0)`).attr("class", "snap").style("cursor", "pointer").on("click", () => setFactor(+n.k.toFixed(2), true));
         g.append("line").attr("y1", 30).attr("y2", 56).attr("stroke", App.cssVar("--seq-600")).attr("stroke-width", 2);
         g.append("text").attr("y", 24).attr("text-anchor", n.id === "TGTG_NA" ? "end" : "start").attr("dx", n.id === "TGTG_NA" ? -3 : 3).attr("class", "snap-lbl").text(`${n.short} ${n.k.toFixed(2)}`);
         App.hover(g, () => [n.short, [{ value: n.k.toFixed(2), label: "kg CO₂e per kg" }], `${n.f.basis}. ${n.f.notes || ""} Click to use it.`]);
@@ -2184,7 +2250,9 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
       handle = svgF.append("g").attr("transform", `translate(${fx(st.factor)},43)`).style("cursor", "ew-resize").attr("class", "fhandle");
       handle.append("line").attr("y1", -16).attr("y2", 16).attr("stroke", App.cssVar("--text-primary")).attr("stroke-width", 2);
       handle.append("circle").attr("r", 7).attr("fill", App.cssVar("--text-primary")).attr("stroke", App.cssVar("--surface-1")).attr("stroke-width", 2);
-      handle.call(d3.drag().on("drag", (evt) => { const v = Math.max(0.1, Math.min(4, fx.invert(evt.x))); setFactor(+v.toFixed(2)); }));
+      handle.call(d3.drag()
+        .on("drag", (evt) => { const v = Math.max(0.1, Math.min(4, fx.invert(evt.x))); setFactor(+v.toFixed(2), false); })
+        .on("end", () => App.save()));
       App.hover(handle, () => ["Your factor", [{ value: st.factor.toFixed(2), label: "kg CO₂e per kg" }], "Drag it, use the slider, or click a published factor."]);
 
     }
@@ -2194,7 +2262,7 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
       const H = rows.length * ROWH + 40;
       svg.attr("width", W).attr("height", H).attr("viewBox", `0 0 ${W} ${H}`);
       svg.selectAll("*").remove();
-      if (!rows.length) { svg.attr("height", 40).append("text").attr("x", 0).attr("y", 24).text("No food tonnes published for this period."); note.replaceChildren(); return; }
+      if (!rows.length) { rowState = null; svg.attr("height", 40).append("text").attr("x", 0).attr("y", 24).text("No food tonnes published for this period."); note.replaceChildren(); return; }
       const hi = d3.max(rows, (r) => Math.max(r.tonnes * Math.max(KMAX, st.factor), r.pub || 0));
       const lo = d3.min(rows, (r) => Math.min(r.tonnes * Math.min(KMIN, st.factor), r.pub || Infinity));
       const x = st.log ? d3.scaleLog().domain([Math.max(1, lo * 0.7), hi * 1.15]).range([LW, W - 24]) : d3.scaleLinear().domain([0, hi * 1.05]).range([LW, W - 24]);
@@ -2203,6 +2271,7 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
       svg.append("g").attr("class", "grid").selectAll("line").data(x.ticks(st.log ? 6 : 7)).join("line")
         .attr("x1", x).attr("x2", x).attr("y1", 4).attr("y2", H - 28).attr("stroke", App.cssVar("--grid"));
 
+      const items = [];
       rows.forEach((r, i) => {
         const y = 8 + i * ROWH;
         const est = r.tonnes * st.factor;
@@ -2215,11 +2284,15 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
           .attr("fill", App.orgColor(r.org)).attr("opacity", 0.28);
         for (const n of NAMED) g.append("line").attr("x1", x(r.tonnes * n.k)).attr("x2", x(r.tonnes * n.k)).attr("y1", 8).attr("y2", 22).attr("stroke", App.orgColor(r.org)).attr("stroke-width", r.rec && r.rec.startsWith(n.id) ? 2.5 : 1).attr("opacity", 0.8);
         const dot = g.append("circle").attr("cx", x(est)).attr("cy", 15).attr("r", 6.5).attr("fill", App.orgColor(r.org)).attr("stroke", App.cssVar("--surface-1")).attr("stroke-width", 2);
-        App.hover(dot, () => [r.label, [
-          { value: fmt.int(est) + " t CO₂e", label: `estimate at ${st.factor.toFixed(2)} kg/kg (COMPUTED)`, color: App.orgColor(r.org) },
-          { value: `${fmt.int(r.tonnes * KMIN)} – ${fmt.int(r.tonnes * KMAX)}`, label: "range over the published factors" },
-          { value: fmt.t(r.tonnes), label: `food (${r.period}, ${r.geo})` },
-        ], `Estimate = food tonnes × factor.${r.rec ? ` Suggested factor for this row: ${(NAMED.find((n) => r.rec.startsWith(n.id)) || {}).short} (thick tick).` : ""}`]);
+        items.push({ dot, r });
+        App.hover(dot, () => {
+          const curEst = r.tonnes * st.factor;
+          return [r.label, [
+            { value: fmt.int(curEst) + " t CO₂e", label: `estimate at ${st.factor.toFixed(2)} kg/kg (COMPUTED)`, color: App.orgColor(r.org) },
+            { value: `${fmt.int(r.tonnes * KMIN)} – ${fmt.int(r.tonnes * KMAX)}`, label: "range over the published factors" },
+            { value: fmt.t(r.tonnes), label: `food (${r.period}, ${r.geo})` },
+          ], `Estimate = food tonnes × factor.${r.rec ? ` Suggested factor for this row: ${(NAMED.find((n) => r.rec.startsWith(n.id)) || {}).short} (thick tick).` : ""}`];
+        });
         if (r.pub) {
           const dm = g.append("path").attr("transform", `translate(${x(r.pub)},15)`).attr("d", d3.symbol(d3.symbolDiamond, 130)())
             .attr("fill", App.cssVar("--surface-1")).attr("stroke", App.cssVar("--text-primary")).attr("stroke-width", 2);
@@ -2234,8 +2307,11 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
       // note
       const big = rows[0];
       const outs = rows.filter((r) => r.pub && (r.pub < r.tonnes * KMIN * 0.98 || r.pub > r.tonnes * KMAX * 1.02));
-      note.replaceChildren(el("b", {}, `At ${st.factor.toFixed(2)} kg CO₂e/kg: `),
-        `${big.label} (${fmt.t(big.tonnes)} ${big.channel}) ≈ ${fmt.int(big.tonnes * st.factor)} t CO₂e. Across the published factors the same food gives ${fmt.int(big.tonnes * KMIN)}–${fmt.int(big.tonnes * KMAX)} t, a ${(KMAX / KMIN).toFixed(1)}× spread. `,
+      const bEl = el("b", {}, `At ${st.factor.toFixed(2)} kg CO₂e/kg: `);
+      const eEl = document.createTextNode(fmt.int(big.tonnes * st.factor));
+      rowState = { x, domainInBounds: st.factor >= KMIN && st.factor <= KMAX, big, bEl, eEl, items };
+      note.replaceChildren(bEl,
+        `${big.label} (${fmt.t(big.tonnes)} ${big.channel}) ≈ `, eEl, ` t CO₂e. Across the published factors the same food gives ${fmt.int(big.tonnes * KMIN)}–${fmt.int(big.tonnes * KMAX)} t, a ${(KMAX / KMIN).toFixed(1)}× spread. `,
         "Only a few organizations publish their own figure (diamonds). ",
         ...(outs.length ? [el("b", {}, "Shaded rows: "), outs.map((r) => `${r.label} (${r.channel}) implies ${(r.pub / r.tonnes).toFixed(2)} kg/kg`).join("; ") + ", outside the published factors. "] : []),
         "The produce-only factor (0.43) fits fresh produce such as Odd Bunch's; the other two are for mixed grocery food.");
@@ -2288,7 +2364,7 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
   const YEARS = d3.range(2016, 2026);
 
   function cell(org, col) {
-    const obs = D.obs.filter((o) => o.org_id === org && col.test(o));
+    const obs = App.orgObs(org).filter((o) => col.test(o));
     const conflict = obs.some((o) => /⚠|conflict/i.test(o.notes || ""));
     let level = 1;
     const annual = obs.filter((o) => (o.period_type === "annual" || o.period_type === "as_of") && o.preferred === 1);
@@ -2468,7 +2544,9 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
     const detail = el("div", { class: "disc-detail" });
     card.body.append(wrap, detail);
 
+    const btnByKey = new Map();
     function draw() {
+      btnByKey.clear();
       const head1 = el("tr", {}, [el("th", { class: "corner" }, ""), ...SIMPLE_GROUPS.map((g) => el("th", { colspan: g.keys.length, class: "grp" }, g.label)), el("th", { class: "grp" }, "")]);
       const head2 = el("tr", {}, [el("th", { class: "corner" }, "Organization"), ...cols.map((c, j) => el("th", { class: "col" + (SIMPLE_GROUPS.some((g) => g.keys[0][0] === c.key) && j ? " gstart" : "") }, c.short)),
         el("th", { class: "col score" }, "Reports (Yes or Partly)")]);
@@ -2481,9 +2559,16 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
             el("th", { class: "org" }, [el("i", { class: "sw", style: { background: App.orgColor(o) } }), App.chainName(o)]),
             ...C[i].map((d, j) => {
               const k = o + "|" + d.col.key, w = WORD[d.level];
-              return el("td", { class: (SIMPLE_GROUPS.some((g) => g.keys[0][0] === d.col.key) && j ? "gstart" : "") },
-                el("button", { type: "button", class: "dw " + w.cls + (st.open === k ? " open" : ""), title: `${App.chainName(o)} · ${d.col.short}: ${w.tip}. Click for the figures.`,
-                  onclick: () => { st.open = st.open === k ? null : k; App.save(); draw(); } }, w.word));
+              const btn = el("button", { type: "button", class: "dw " + w.cls + (st.open === k ? " open" : ""), title: `${App.chainName(o)} · ${d.col.short}: ${w.tip}. Click for the figures.`,
+                onclick: () => {
+                  const prev = st.open;
+                  st.open = prev === k ? null : k; App.save();
+                  if (prev && btnByKey.has(prev)) btnByKey.get(prev).classList.remove("open");
+                  if (st.open && btnByKey.has(st.open)) btnByKey.get(st.open).classList.add("open");
+                  showDetail();
+                } }, w.word);
+              btnByKey.set(k, btn);
+              return el("td", { class: (SIMPLE_GROUPS.some((g) => g.keys[0][0] === d.col.key) && j ? "gstart" : "") }, btn);
             }),
             el("td", { class: "score" }, [el("span", { class: "sbar" }, el("i", { style: { width: `${(yes / cols.length) * 100}%`, background: App.orgColor(o) } })), `${yes} of ${cols.length}`]),
           ]));
@@ -2783,13 +2868,14 @@ window.App.COURSE = { viz: {"V1": {"key": [["pill", "org:TGTG", "Filled pill = s
     theme = dark ? "light" : "dark";
     try { localStorage.setItem("rr-theme", theme); } catch (e) { /* ignore */ }
     r.setAttribute("data-theme", theme);
+    App.clearCssCache();
     App.render();
   });
 
   let rt, lastW = window.innerWidth;
   window.addEventListener("resize", () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(App.render, 200); });
   window.addEventListener("hashchange", route);
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => App.render());
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { App.clearCssCache(); App.render(); });
   route();
 })();
 
